@@ -322,6 +322,18 @@ dl.details div{min-width:0} dl.details dt{font-size:12.5px;color:var(--muted);fo
 .dot-on{width:8px;height:8px;border-radius:50%;background:var(--ok);flex:none;box-shadow:0 0 6px var(--ok)}
 .top-status{display:flex;align-items:center;gap:7px;margin:-10px 0 -6px;padding:6px 10px;border:1px solid var(--line);border-radius:999px;background:transparent;color:var(--muted);font:inherit;font-size:12.5px;cursor:pointer;text-align:left}
 .top-status:hover{color:var(--ink);border-color:var(--brand)}
+.tag.prog{font-weight:700;letter-spacing:.02em}
+.tag.prog-ministays{background:rgba(63,200,228,.14);color:#3fc8e4;border-color:rgba(63,200,228,.45)}
+.tag.prog-fullyear{background:rgba(91,140,255,.14);color:#8fb0ff;border-color:rgba(91,140,255,.45)}
+.tag.prog-summer{background:rgba(255,181,71,.14);color:#ffb547;border-color:rgba(255,181,71,.45)}
+.tag.prog-immersion{background:rgba(161,125,255,.14);color:#c2a8ff;border-color:rgba(161,125,255,.45)}
+.tag.prog-monitors{background:rgba(74,222,128,.12);color:#4ade80;border-color:rgba(74,222,128,.4)}
+.adult-row{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr) minmax(0,1.3fr) minmax(0,1.1fr) 34px;gap:6px;align-items:center;margin-bottom:6px}
+.adult-row>*{min-width:0;width:100%;box-sizing:border-box}
+.adult-row .icon-btn{width:34px;height:34px}
+.adult-row input,.adult-row select{font-weight:400;font-size:14px;padding:6px 8px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
+.lang-checks{display:grid !important;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:4px 12px}
+@media (max-width:860px){.adult-row{grid-template-columns:1fr 1fr}}
 </style>
 
 <!--santi-app:inicio-->
@@ -592,6 +604,39 @@ dialog{background:var(--panel);border:1px solid var(--line-2);box-shadow:0 30px 
 <div class="toast" id="toast" role="status"></div>
 <script>
 const EN = {
+'Abuelo/a':'Grandparent','Acepta monitores (Monitors)':'Accepts group leaders (Monitors)','Acogen a adultos (monitores)':'Adults they can host (group leaders)','Actualización':'Update',
+'Adultos (mujeres y hombres)':'Adults (female & male)','Adultos de la casa y Garda vetting':'Adults in the home and Garda vetting','Antes se anotó: «{t}».':'Previously noted: “{t}”.',
+'Añadir adulto':'Add adult','Añadir como adulto':'Add as adult','Buscar alumno, grupo o colegio…':'Search student, group or school…','Buscar familia por nombre…':'Search family by name…',
+'Cada alumno y cada monitor ocupa una cama':'Each student and each group leader takes one bed','Caduca el':'Expires on','Cancelación':'Cancellation',
+'El Garda vetting de {n} caduca antes del final de la estancia':'{n}’s Garda vetting expires before the end of the stay',
+'El correo a las familias se envía siempre en inglés, con copia a los Coordinadores SEK de sus alumnos.':'Emails to families are always sent in English, copying the SEK coordinators of their students.',
+'El de su periodo':'Same as its period','El grupo {c} ya existe':'Group {c} already exists','Eliminar el grupo {c}':'Delete group {c}','Eliminar grupo con sus alumnos y monitores':'Delete group with its students and group leaders',
+'Eliminar grupo, alumnos y monitores':'Delete group, students and group leaders','Escríbela en inglés':'Write it in English','Escríbelo en inglés':'Write it in English','Falta el Garda vetting de {n}':'Garda vetting missing for {n}',
+'Familia ya avisada':'Family already notified','Garda vetting de {n}: {s}':'Garda vetting for {n}: {s}','Grupo {c} eliminado con {n} personas':'Group {c} deleted with {n} people',
+'Habitaciones para estudiantes':'Rooms for students','Habitaciones sin indicar':'Rooms not specified','Habitaciones y camas para estudiantes':'Rooms and beds for students','Hijo/a mayor de 18':'Son/daughter over 18',
+'Hora de llegada':'Arrival time','Hora de salida':'Departure time','Indica al menos 1 cama.':'Enter at least 1 bed.','La familia no acoge alumnos de {p}':'The family does not host {p} students',
+'La familia no tiene marcado «Monitors»':'The family does not have “Monitors” ticked','Las familias ya avisadas aparecerán en «Familias por avisar» para comunicarles la baja.':'Families already notified will appear in “Families to notify” so the withdrawal can be communicated.',
+'Llegada':'Arrival','Los alumnos solo se asignan a familias con su tipo de programa. «Monitors» es una preferencia para los monitores.':'Students are only assigned to families with their programme type. “Monitors” is a preference for group leaders.',
+'Madre':'Mother','Ninguna familia había sido avisada todavía.':'No family had been notified yet.','Ningún alumno coincide':'No students match','Otra':'Other','Otro adulto':'Other adult',
+'Otros idiomas (en inglés)':'Other languages (in English)','Padre':'Father','Pulsa un dato para insertarlo donde está el cursor.':'Click a field to insert it at the cursor.','Relación':'Relationship','Salida':'Departure',
+'Se eliminarán el grupo y {n} personas: {a} alumnos y {m} monitores.':'The group and {n} people will be deleted: {a} students and {m} group leaders.',
+'Si solo quieres quitar el grupo y conservar a sus alumnos y monitores, usa «Eliminar grupo» en su ficha.':'If you only want to remove the group and keep its students and group leaders, use “Delete group” in its record.',
+'Sin Coordinador SEK con correo: {l}. No irá nadie en copia por ellos.':'No SEK coordinator with email: {l}. Nobody will be copied for them.','Sin adultos registrados.':'No adults registered.',
+'Solo acoge hombres adultos':'Only hosts adult men','Solo acoge mujeres adultas':'Only hosts adult women','Solo hombres adultos':'Adults male only','Solo mujeres adultas':'Adults female only',
+'Sustituir la lista anterior: actualizar a quien sigue, añadir a los nuevos y dar de baja a quien ya no viene':'Replace the previous list: update those still coming, add new ones and withdraw those no longer coming',
+'Tipo de programa':'Programme type','Tipo de programa sin indicar':'Programme type not specified','Tipos de programa':'Programme types','Todas las personas del grupo siguen en la lista: no hay bajas.':'Everyone in the group is still on the list: no withdrawals.',
+'Todos los adultos que viven en casa, también los hijos mayores de 18, necesitan Garda vetting.':'All adults living in the home, including children over 18, need Garda vetting.',
+'Un monitor puede alojarse solo o con alumnos y monitores de su grupo ({s}), pero nunca con alumnos ni monitores de otro grupo en las mismas fechas.':'A group leader can stay alone or with students and leaders from their group ({s}), but never with students or leaders from another group on the same dates.',
+'Un solo correo por familia y periodo, en inglés, con todos sus alumnos y monitores. Los bloques de cada alumno y monitor se generan solos ({students} y {leaders}); si cambia algo tras enviarlo, {changes} añade al principio los cambios.':'A single email per family and period, in English, with all its students and group leaders. Each student’s and leader’s block is generated automatically ({students} and {leaders}); if something changes after sending, {changes} adds the changes at the top.',
+'Vuelo de llegada':'Arrival flight','Vuelo de salida':'Departure flight','sin huéspedes':'no guests','un adulto sin nombre':'an unnamed adult','{n} baja':'{n} withdrawal','{n} bajas':'{n} withdrawals',
+'{n} familias ya avisadas aparecerán en «Familias por avisar» para comunicarles la baja: {l}.':'{n} families already notified will appear in “Families to notify” to be told about the withdrawal: {l}.',
+'{n} habitaciones':'{n} rooms','{n} habitación':'{n} room','{n} monitor':'{n} group leader',
+'{n} persona del grupo ya no aparece en esta lista. Desmarca si no debe darse de baja:':'{n} person in the group is no longer on this list. Untick if they should not be withdrawn:',
+'{n} personas del grupo ya no aparecen en esta lista. Desmarca las que no deban darse de baja:':'{n} people in the group are no longer on this list. Untick those who should not be withdrawn:',
+'{n} tiene 18 años o más en la estancia: necesita Garda vetting':'{n} is 18 or over during the stay: needs Garda vetting','{n} tiene familia o residencia asignada: su plaza quedará libre.':'{n} has a family or residence assigned: their place will be freed.',
+'{n} tiene {a} años: necesita Garda vetting al cumplir 18.':'{n} is {a}: needs Garda vetting when turning 18.','{n} tienen familia o residencia asignada: sus plazas quedarán libres.':'{n} have a family or residence assigned: their places will be freed.',
+'{s} asignado a la familia {f}. Avisa a la familia desde «Familias por avisar» cuando esté completa.':'{s} assigned to the {f} family. Notify the family from “Families to notify” when it is complete.','Último correo enviado el {d}{b}.':'Last email sent on {d}{b}.',
+
 'Equipo':'Team','{n} más conectado':'{n} more online','{n} más conectados':'{n} more online','Solo en este ordenador':'Only on this computer','Sin guardar':'Not saved','Ver quién está conectado y la sincronización':'See who is online and sync status',
 'No se pudo escribir en la carpeta «presencia»: {e}':'Could not write to the “presencia” folder: {e}','No se pudo leer la carpeta «presencia»: {e}':'Could not read the “presencia” folder: {e}',
 'Solo tú, de momento':'Only you, for now','Quién tiene la app abierta':'Who has the app open','Tu última señal: {a} · última lectura: {b}':'Your last signal: {a} · last read: {b}','nunca':'never',
@@ -1634,7 +1679,7 @@ const EN = {
 
 /* ================= Idioma ================= */
 let lang = 'es';
-const t = (s, v) => { let r = lang==='en' ? (EN[s] ?? s) : s; if(v) r = r.replace(/\{(\w+)\}/g, (m,k) => k in v ? v[k] : m); return r; };
+const t = (s, v) => { let r = lang==='en' ? (EN[s] ?? s) : s; if(v) r = r.replace(/\{(\w+)\}/g, (m,k) => k in v ? v[k] : m); return relabelTutor(r); };
 const pl = (n, one, other) => (n===1 ? one : other).replace('{n}', n);
 const LOC = () => lang==='en' ? 'en-GB' : 'es-ES';
 const L2 = (es, en) => lang==='en' ? en : es;
@@ -1693,7 +1738,7 @@ const ASPECTS = () => [
 let store = 'none';
 const embedded = (()=>{ try{ return window.self !== window.top; }catch(e){ return true; } })();
 function localOK(){ try{ const k = '__acogida_test'; window.localStorage.setItem(k,'1'); window.localStorage.removeItem(k); return true; }catch(e){ return false; } }
-const fromData = d => ({families:d.families||[], students:d.students||[], tutors:d.tutors||[], periods:d.periods||[], monitors:d.monitors||[], groups:d.groups||[], residences:d.residences||[], mail:d.mail||{}, lastBackup:d.lastBackup||null, inbox:d.inbox||[], importedKeys:d.importedKeys||[], familyFormUrl:d.familyFormUrl||''});
+const fromData = d => ({families:d.families||[], students:d.students||[], tutors:d.tutors||[], periods:d.periods||[], monitors:d.monitors||[], groups:d.groups||[], residences:d.residences||[], ...(d.mailLog?{mailLog:d.mailLog}:{}), mail:d.mail||{}, lastBackup:d.lastBackup||null, inbox:d.inbox||[], importedKeys:d.importedKeys||[], familyFormUrl:d.familyFormUrl||''});
 async function load(){
   if(window.storage){
     store = 'claude';
@@ -1735,6 +1780,9 @@ function toast(msg){ const el = document.getElementById('toast'); el.textContent
 /* ================= Periodos y disponibilidad ================= */
 const daysIncl = (a,b) => Math.round((parse(b)-parse(a))/864e5) + 1;
 const periodById = id => (state.periods||[]).find(p=>p.id===id);
+const periodsLive = () => periodsSorted().filter(p=>p.status!=='cancelado');
+const periodTags = p => `${progTag(periodType(p))}${p.status==='tbc'?'<span class="tag amber">TBC</span>':p.status==='cancelado'?`<span class="tag red">${t('Cancelado')}</span>`:''}`;
+const periodTravel = p => [p.arrivalTime||p.arrivalFlight ? `✈ ${t('Llegada')} ${[p.arrivalTime, p.arrivalFlight].filter(Boolean).join(' · ')}` : '', p.departureTime||p.departureFlight ? `${t('Salida')} ${[p.departureTime, p.departureFlight].filter(Boolean).join(' · ')}` : ''].filter(Boolean).join(' · ') + ((p.arrivalTime||p.arrivalFlight||p.departureTime||p.departureFlight) ? ' — ' : '');
 const periodsSorted = () => [...(state.periods||[])].sort((a,b)=>a.start.localeCompare(b.start) || a.end.localeCompare(b.end));
 const periodLabel = p => `${p.name} · ${fmt(p.start)} – ${fmt(p.end)}`;
 const periodSpan = p => ({arrival:p.start, departure:p.end});
@@ -1780,7 +1828,7 @@ const occupants = (f,p) => allGuests().filter(s => s.familyId===f.id && overlaps
 const studentsIn = p => state.students.filter(s => overlaps(s, periodSpan(p)));
 const covLabel = k => ({yes:t('Encaja'), pending:t('Pendiente de confirmar'), partial:t('Encaja en parte'), no:t('Sin disponibilidad')})[k];
 function currentPeriodId(){
-  const ps = periodsSorted(); if(!ps.length) return null;
+  const ps = periodsLive().length ? periodsLive() : periodsSorted(); if(!ps.length) return null;
   const d = todayKey();
   return (ps.find(p=>p.start<=d && p.end>=d) || ps.find(p=>p.start>d) || ps[ps.length-1]).id;
 }
@@ -1825,6 +1873,7 @@ function migrate(){
     s.periodId = p.id; changed = true;
   });
   [...state.students, ...(state.monitors||[]), ...(state.tutors||[])].forEach(x=>{ if(ensureNames(x)) changed = true; });
+  if(migrate29()) changed = true;
   return changed;
 }
 
@@ -1888,6 +1937,9 @@ const selectHTML = (id, opts, v) => `<select id="${id}">${opts.map(([k,l])=>`<op
 function openFamily(id){
   const f = famById(id) || {name:'',contact:'',phone:'',email:'',address:'',distance:'',capacity:1,kids:'',pets:false,petsDesc:'',languages:L2('español','Spanish'),diets:[],gender:'indiferente',notes:''};
   kidsDraft = (f.children||[]).map(c=>({...c}));
+  adultsDraft = adultsFromLegacy(f);
+  if(!adultsDraft.length){ adultsDraft.push({id:uid(), name:f.contact||'', relation:f.familyStatus==='padre'?'padre':f.familyStatus==='madre'?'madre':'', garda:'', expiry:''});
+    if(!['madre','padre'].includes(f.familyStatus)) adultsDraft.push({id:uid(), name:'', relation:'', garda:'', expiry:''}); }
   if(!kidsDraft.length && list(f.kids).length) kidsDraft = list(f.kids).map(a=>({name:'', sex:'', dob:'', home:true, legacyAge:a}));
   const zones = [...new Set(state.families.map(x=>x.zone).filter(Boolean))].sort();
   const sec = s => `<h3 class="sec">${s}</h3>`;
@@ -1907,17 +1959,17 @@ function openFamily(id){
     ${sec(t('Personas en casa'))}
     <label class="f">${t('Situación familiar')}${selectHTML('f_fstatus', FSTATUS(), f.familyStatus)}</label>
     <label class="f">${t('Profesiones de los adultos')}<input id="f_professions" value="${esc(f.professions||'')}"></label>
-    <label class="f">${t('Nacionalidad')}<input id="f_nationality" value="${esc(f.nationality||'')}"></label>
-    <label class="f">${t('Idiomas que hablan')}<input id="f_languages" value="${esc(f.languages)}" placeholder="${t('español, inglés')}"></label>
-    <label class="f full">${t('Otros adultos que viven en casa')}<input id="f_otherAdults" value="${esc(f.otherAdults||'')}" placeholder="${t('Ej.: hija de 22 años, abuela…')}"></label>
+    <label class="f">${t('Nacionalidad')}${natSelect('f_nationality', f.nationality||'')}</label>
+    <div class="f full"><span>${t('Idiomas que hablan')}</span>${langChecks('f_lang', f.languages||'')}</div>
+    <div class="f full"><span>${t('Adultos de la casa y Garda vetting')}</span><div id="adultsBox">${adultsEditorHTML()}</div><span class="hint">${t('Todos los adultos que viven en casa, también los hijos mayores de 18, necesitan Garda vetting.')}${f.otherAdults?' '+t('Antes se anotó: «{t}».',{t:esc(f.otherAdults)}):''}</span></div>
     <div class="f full"><span>${t('Hijos')}</span><div id="kidsBox">${kidsEditorHTML()}</div><span class="hint">${t('Con la fecha de nacimiento, la edad se actualiza sola. Los que no viven en casa no cuentan para la afinidad.')}</span></div>
     <label class="f">${t('Religión (opcional)')}<input id="f_religion" value="${esc(f.religion||'')}"><span class="hint">${t('Dato sensible: solo si la familia lo ha indicado')}</span></label>
     <label class="f">${t('Instrumentos musicales')}<input id="f_instruments" value="${esc(f.instruments||'')}"></label>
     ${sec(t('Casa y habitación del estudiante'))}
     <label class="f">${t('Dormitorios de la casa')}<input id="f_bedrooms" type="number" min="1" max="12" value="${esc(f.bedrooms||'')}"></label>
-    <label class="f">${t('Plazas para estudiantes')}<input id="f_capacity" type="number" min="1" max="10" value="${esc(f.capacity)}"></label>
+    <label class="f">${t('Habitaciones para estudiantes')}<input id="f_rooms" type="number" min="0" max="10" value="${esc(f.rooms??'')}"></label>
+    <label class="f">${t('Camas para estudiantes')}<input id="f_capacity" type="number" min="1" max="20" value="${esc(f.capacity)}"><span class="hint">${t('Cada alumno y cada monitor ocupa una cama')}</span></label>
     <label class="f">${t('Habitación del estudiante')}${selectHTML('f_roomType', ROOMS(), f.roomType)}</label>
-    <label class="f">${t('Camas para estudiantes')}<input id="f_beds" type="number" min="1" max="6" value="${esc(f.beds||'')}"></label>
     <div class="f full"><div class="checks"><label><input type="checkbox" id="f_ownBath" ${f.ownBath?'checked':''}> ${t('Baño propio para el estudiante')}</label></div></div>
     ${sec(t('Mascotas y tabaco'))}
     <div class="f"><span>${t('Mascotas')}</span><div class="checks"><label><input type="checkbox" id="f_pets" ${f.pets?'checked':''}> ${t('Hay mascotas')}</label></div>${checksHTML('f_petType', PET_TYPES(), f.petTypes)}</div>
@@ -1928,10 +1980,8 @@ function openFamily(id){
     <div class="f full"><span>${t('Dietas que pueden ofrecer')}</span>${checksHTML('f_diet', DIETS.map(d=>[d,dietLabel(d)]), f.diets)}</div>
     <div class="f full"><span>${t('Alergias alimentarias que pueden atender')}</span>${checksHTML('f_allergy', ALLERGIES(), f.allergiesOk)}</div>
     ${sec(t('Preferencias, intereses y experiencia'))}
-    <label class="f">${t('Tipo de disponibilidad')}${selectHTML('f_stayType', FAM_STAY(), f.stayType||'ambas')}</label>
-    <label class="f">Garda vetting${selectHTML('f_garda', GARDA(), f.gardaStatus||'')}</label>
-    <label class="f">${t('Garda vetting: caduca el')}<input id="f_gardaExp" type="date" value="${esc(f.gardaExpiry||'')}"></label>
-    <label class="f full">${t('Garda vetting: notas')}<input id="f_gardaNotes" value="${esc(f.gardaNotes||'')}" placeholder="${t('p. ej. vigente la madre, pendiente el padre')}"></label>
+    <div class="f full"><span>${t('Tipos de programa')}</span><div class="checks">${FAM_PROGS.map(([k,l])=>`<label><input type="checkbox" class="f_types" value="${k}" ${famTypesOf(f).includes(k)?'checked':''}> ${l}</label>`).join('')}</div><span class="hint">${t('Los alumnos solo se asignan a familias con su tipo de programa. «Monitors» es una preferencia para los monitores.')}</span></div>
+    <label class="f">${t('Acogen a adultos (monitores)')}${selectHTML('f_adultPref', ADULT_PREF(), f.adultPref||'ambos')}</label>
     <label class="f">${t('Acogen a')}<select id="f_gender">${[['indiferente',t('Chicos y chicas')],['chica',t('Solo chicas')],['chico',t('Solo chicos')]].map(([k,l])=>`<option value="${k}" ${f.gender===k?'selected':''}>${l}</option>`).join('')}</select></label>
     <label class="f">${t('Años acogiendo con SEK')}<input id="f_hostYears" type="number" min="0" max="40" value="${esc(f.hostYears??'')}"></label>
     <div class="f full"><div class="checks"><label><input type="checkbox" id="f_firstTime" ${f.firstTime?'checked':''}> ${t('Familia nueva: primera vez que acoge con SEK')}</label></div></div>
@@ -1953,15 +2003,15 @@ const checked = cls => [...document.querySelectorAll('.'+cls+':checked')].map(c=
 const numOrEmpty = v => v==='' ? '' : Number(v);
 function saveFamilyAction(id){
   const name = val('f_name'); if(!name) return formError(t('Escribe los apellidos de la familia.'));
-  const cap = parseInt(val('f_capacity'),10); if(!(cap>=1)) return formError(t('Indica al menos 1 plaza.'));
+  const cap = parseInt(val('f_capacity'),10); if(!(cap>=1)) return formError(t('Indica al menos 1 cama.'));
   const children = kidsDraft.filter(c=>c.name || c.dob || c.sex).map(({legacyAge, ...c})=>c);
   const legacy = kidsDraft.filter(c=>!c.name && !c.dob && !c.sex && c.legacyAge).map(c=>c.legacyAge);
   const smoke = val('f_smoke');
   const data = {name, contact:val('f_contact'), phone:val('f_phone'), phone2:val('f_phone2'), email:val('f_email'), address:val('f_address'), zone:val('f_zone'), eircode:val('f_eircode').toUpperCase(),
-    busStop:val('f_busStop'), distance:numOrEmpty(val('f_distance')), familyStatus:val('f_fstatus'), professions:val('f_professions'), nationality:val('f_nationality'), languages:val('f_languages'),
-    otherAdults:val('f_otherAdults'), children, kids:legacy.join(', '), religion:val('f_religion'), instruments:val('f_instruments'), bedrooms:numOrEmpty(val('f_bedrooms')), capacity:cap,
-    roomType:val('f_roomType'), beds:numOrEmpty(val('f_beds')), ownBath:chk('f_ownBath'), pets:chk('f_pets'), petTypes:checked('f_petType'), petWhere:val('f_petWhere'), petsDesc:val('f_petsDesc'),
-    smokeLevel:smoke, smokers:smoke==='dentro', diets:checked('f_diet'), allergiesOk:checked('f_allergy'), stayType:val('f_stayType'), gardaStatus:val('f_garda'), gardaExpiry:val('f_gardaExp'), gardaNotes:val('f_gardaNotes'), gender:val('f_gender'), hostYears:numOrEmpty(val('f_hostYears')), firstTime:chk('f_firstTime'),
+    busStop:val('f_busStop'), distance:numOrEmpty(val('f_distance')), familyStatus:val('f_fstatus'), professions:val('f_professions'), nationality:pickVal('f_nationality'), languages:langChecksVal('f_lang'),
+    adults:adultsDraft.filter(a=>a.name||a.garda||a.relation).map(a=>({...a})), rooms:numOrEmpty(val('f_rooms')), children, kids:legacy.join(', '), religion:val('f_religion'), instruments:val('f_instruments'), bedrooms:numOrEmpty(val('f_bedrooms')), capacity:cap,
+    roomType:val('f_roomType'), ownBath:chk('f_ownBath'), pets:chk('f_pets'), petTypes:checked('f_petType'), petWhere:val('f_petWhere'), petsDesc:val('f_petsDesc'),
+    smokeLevel:smoke, smokers:smoke==='dentro', diets:checked('f_diet'), allergiesOk:checked('f_allergy'), types:checked('f_types'), adultPref:val('f_adultPref'), gender:val('f_gender'), hostYears:numOrEmpty(val('f_hostYears')), firstTime:chk('f_firstTime'),
     experience:val('f_experience'), interests:checked('f_interest'), interestsNotes:val('f_interestsNotes'), profileUrl:val('f_profileUrl'), profileReviewed:val('f_profileReviewed'), intro:document.getElementById('f_intro').value.trim(), notes:val('f_notes')};
   if(id) Object.assign(famById(id), data); else state.families.push({id:uid(), ranges:[], ...data});
   modal.close(); save(); render(); toast(id?t('Familia guardada'):t('Familia añadida'));
@@ -1972,19 +2022,19 @@ function famTags(f){
   const cap = Number(f.capacity)||1, ages = kidAges(f), r = famRating(f.id), sl = smokeLevel(f);
   const up = periodsSorted().filter(p=>p.end>=todayKey()), fit = up.filter(p=>famStatus(f,p)==='yes').length;
   return [
-    `<span class="tag blue">${pl(cap, t('{n} plaza'), t('{n} plazas'))}</span>`,
+    roomsBedsTag(f),
     up.length ? `<span class="tag ${fit?'green':'red'}">${t('Encaja en {a} de {b} periodos próximos',{a:fit,b:up.length})}</span>` : '',
     f.zone ? `<span class="tag">${esc(f.zone)}</span>` : '',
     f.distance!==''&&f.distance!=null ? `<span class="tag">${esc(f.distance)} km</span>` : '',
-    f.roomType ? `<span class="tag">${t('Habitación')}: ${optLabel(ROOMS(), f.roomType)}${f.beds?` · ${pl(Number(f.beds), t('{n} cama'), t('{n} camas'))}`:''}</span>` : '',
+    f.roomType ? `<span class="tag">${t('Habitación')}: ${optLabel(ROOMS(), f.roomType)}</span>` : '',
     f.ownBath ? `<span class="tag green">${t('Baño propio')}</span>` : '',
     ages.length ? `<span class="tag">${t('Hijos: {k} años',{k:ages.join(', ')})}</span>` : `<span class="tag">${t('Sin hijos en casa')}</span>`,
     f.pets ? `<span class="tag amber">${t('Mascotas')}${f.petsDesc?': '+esc(f.petsDesc):''}${f.petWhere==='fuera'?' · '+t('fuera'):f.petWhere==='apartada'?' · '+t('pueden apartarse'):''}</span>` : '',
     gardaTag(f),
-    f.stayType && f.stayType!=='ambas' ? `<span class="tag blue">${famStayLabel(f.stayType)}</span>` : '',
+    ...famTypesOf(f).map(progTag), f.adultPref && f.adultPref!=='ambos' ? `<span class="tag">${optLabel(ADULT_PREF(), f.adultPref)}</span>` : '',
     sl==='dentro' ? `<span class="tag red">${t('Fuman dentro')}</span>` : sl==='fuera' ? `<span class="tag amber">${t('Fuman o vapean fuera')}</span>` : '',
     f.gender&&f.gender!=='indiferente' ? `<span class="tag">${f.gender==='chica'?t('Solo chicas'):t('Solo chicos')}</span>` : '',
-    ...list(f.languages).map(l=>`<span class="tag">${esc(l)}</span>`),
+    ...langsOf(f.languages).map(l=>`<span class="tag">${esc(l.k?langLabel(l.k):l.raw)}</span>`),
     ...(f.diets||[]).map(d=>`<span class="tag green">${esc(dietLabel(d))}</span>`),
     ...(f.allergiesOk||[]).map(a=>`<span class="tag green">${t('Alergia')}: ${esc(optLabel(ALLERGIES(), a))}</span>`),
     f.firstTime ? `<span class="tag blue">${t('Familia nueva')}</span>` : f.hostYears ? `<span class="tag">${t('{n} años con SEK',{n:f.hostYears})}</span>` : '',
@@ -2006,10 +2056,10 @@ function famDetailsHTML(f){
   const row = (l, v) => v ? `<div><dt>${l}</dt><dd>${v}</dd></div>` : '';
   const kids = (f.children||[]).length ? f.children.map(c=>`${esc(c.name||'—')}${c.sex?` (${genderLabel(c.sex)})`:''}${c.dob?` · ${t('{n} años',{n:ageOf(c.dob)})}`:''}${c.home===false?` · ${t('no vive en casa')}`:''}`).join('<br>') : esc(f.kids||'');
   return `<dl class="details">
-    ${row(t('Tipo de disponibilidad'), famStayLabel(f.stayType||'ambas'))}${row('Garda vetting', f.gardaStatus ? optLabel(GARDA(), f.gardaStatus) + (f.gardaExpiry?' · '+t('caduca el {d}',{d:fmtY(f.gardaExpiry)}):'') + (f.gardaNotes?' · '+esc(f.gardaNotes):'') : '')}${row(t('Zona'), esc(f.zone||''))}${row('Eircode', esc(f.eircode||''))}${row(t('Parada de bus o recogida'), esc(f.busStop||''))}${row(t('Teléfono 2'), esc(f.phone2||''))}
-    ${row(t('Situación familiar'), f.familyStatus?optLabel(FSTATUS(), f.familyStatus):'')}${row(t('Profesiones de los adultos'), esc(f.professions||''))}${row(t('Nacionalidad'), esc(f.nationality||''))}
-    ${row(t('Otros adultos que viven en casa'), esc(f.otherAdults||''))}${row(t('Hijos'), kids)}${row(t('Religión (opcional)'), esc(f.religion||''))}${row(t('Instrumentos musicales'), esc(f.instruments||''))}
-    ${row(t('Dormitorios de la casa'), esc(f.bedrooms||''))}${row(t('Habitación del estudiante'), f.roomType?optLabel(ROOMS(), f.roomType)+(f.beds?` · ${pl(Number(f.beds), t('{n} cama'), t('{n} camas'))}`:''):'')}${row(t('Baño propio'), f.ownBath?t('Sí'):'')}
+    ${row(t('Tipos de programa'), famTypesOf(f).map(progLabel).join(', '))}${row(t('Zona'), esc(f.zone||''))}${row('Eircode', esc(f.eircode||''))}${row(t('Parada de bus o recogida'), esc(f.busStop||''))}${row(t('Teléfono 2'), esc(f.phone2||''))}
+    ${row(t('Situación familiar'), f.familyStatus?optLabel(FSTATUS(), f.familyStatus):'')}${row(t('Profesiones de los adultos'), esc(f.professions||''))}${row(t('Nacionalidad'), esc(natText(f.nationality)))}${row(t('Idiomas que hablan'), esc(langsText(f.languages)))}
+    ${row(t('Adultos de la casa y Garda vetting'), (f.adults||[]).map(a=>`${esc(a.name||'—')}${a.relation?' ('+optLabel(RELS(), a.relation)+')':''} · Garda: ${optLabel(GARDA1(), a.garda||'')}${a.expiry?' · '+t('caduca el {d}',{d:fmtY(a.expiry)}):''}`).join('<br>'))}${row(t('Hijos'), kids)}${row(t('Religión (opcional)'), esc(f.religion||''))}${row(t('Instrumentos musicales'), esc(f.instruments||''))}
+    ${row(t('Dormitorios de la casa'), esc(f.bedrooms||''))}${row(t('Habitación del estudiante'), f.roomType?optLabel(ROOMS(), f.roomType):'')}${row(t('Habitaciones y camas para estudiantes'), `${f.rooms?pl(Number(f.rooms), t('{n} habitación'), t('{n} habitaciones'))+' · ':''}${pl(Number(f.capacity)||1, t('{n} cama'), t('{n} camas'))}`)}${row(t('Baño propio'), f.ownBath?t('Sí'):'')}
     ${row(t('Mascotas'), f.pets?[(f.petTypes||[]).map(k=>optLabel(PET_TYPES(),k)).join(', '), esc(f.petsDesc||''), f.petWhere?optLabel(PET_WHERE(), f.petWhere):''].filter(Boolean).join(' · '):'')}
     ${row(t('Tabaco'), optLabel(SMOKE(), smokeLevel(f)))}${row(t('Alergias alimentarias que pueden atender'), (f.allergiesOk||[]).map(a=>optLabel(ALLERGIES(), a)).join(', '))}
     ${row(t('Experiencia'), [f.firstTime?t('Familia nueva'):'', f.hostYears?t('{n} años con SEK',{n:f.hostYears}):'', esc(f.experience||'')].filter(Boolean).join(' · '))}
@@ -2042,10 +2092,10 @@ function evaluate(st, f){
 
   const busy = allGuests().filter(o => o.id!==st.id && o.familyId===f.id && overlaps(o,st)).length;
   const mb = monitorBlockFor(st, f); if(mb) blocks.push(mb);
-  if(f.gardaStatus && !f.isResidence && !gardaOk(f, st.departure)){ score -= 15; cons.push(f.gardaStatus==='vigente' ? t('El Garda vetting caduca antes del final de la estancia') : t('Garda vetting: {s}',{s:optLabel(GARDA(), f.gardaStatus)})); }
-  if(f.stayType && f.stayType!=='ambas' && !f.isResidence){ const stt = st.stayType||'mini';
-    if(f.stayType===stt){ score += 5; pros.push(stt==='full'?t('Prefiere alumnos Full Year'):t('Prefiere Ministays')); }
-    else { score -= 15; cons.push(f.stayType==='full'?t('La familia prefiere alumnos Full Year'):t('La familia prefiere Ministays')); } }
+  if(!f.isResidence && (f.adults||[]).length){ const gi = gardaIssues(f, st.departure); if(gi.length){ score -= 15; gi.forEach(x=>cons.push(x)); } }
+  if(!f.isResidence){ const ft = f.types, pt = progOf(st);
+    if(!Array.isArray(ft) || !ft.length) cons.push(t('Tipo de programa sin indicar'));
+    else if(!ft.includes(pt)) blocks.push(t('La familia no acoge alumnos de {p}',{p:progLabel(pt)})); }
   const myMon = (state.monitors||[]).filter(m=>m.familyId===f.id && overlaps(m,st) && sameParty(m, st));
   if(myMon.length){ score += 5; pros.push(t('Su monitor se aloja en esta familia')); }
   companions(st).filter(c=>c.id!==st.id).forEach(c=>{ if(c.familyId===f.id){ score += 15; pros.push(t('Con su compañero/a {n}',{n:c.name})); }
@@ -2084,7 +2134,8 @@ function evaluate(st, f){
   const top = k => { const i = pr.indexOf(k); return i>=0 && i<3; };
   const tagP = k => { const i = pr.indexOf(k); return i>=0 && i<3 ? ' · '+t('prioridad {n}',{n:i+1}) : ''; };
   const add = (k, v, txt) => { score += v*W(k); if(v>=0) pros.push(txt+tagP(k)); else cons.push(txt+tagP(k)); };
-  if(st.language && list(f.languages).some(l => norm(l)===norm(st.language))) add('idioma', 20, t('Hablan {l}',{l:st.language}));
+  { const sk = langsOf(st.language).map(x=>x.k||norm(x.raw)), fk = langsOf(f.languages).map(x=>x.k||norm(x.raw)); const hit = sk.find(k=>k && fk.includes(k));
+    if(hit) add('idioma', 20, t('Hablan {l}',{l:langLabel(hit)})); }
   const ages = kidAges(f), age = Number(st.age);
   if(st.kidsPref==='si' || (hasP && top('ninos') && st.kidsPref!=='no')){
     if(ages.some(a => Math.abs(a-age)<=2)) add('ninos', 15, t('Hijos de edad similar'));
@@ -2144,10 +2195,10 @@ function needTags(st){
   if(st.medical) r.push(`<span class="tag red">${t('Información médica')}</span>`);
   if(st.ownRoom) r.push(`<span class="tag blue">${t('Habitación individual')}</span>`);
   if(!st.role && Number(st.age)>=18) r.push(`<span class="tag amber">${t('Adulto: ¿es un monitor?')}</span>`);
-  if(st.stayType==='full') r.push(`<span class="tag blue">Full Year</span>`);
+  if(st.periodId || st.program){ const pk = progOf(st); if(pk!=='ministays') r.push(progTag(pk)); }
   if(st.kidsPref==='si') r.push(`<span class="tag blue">${t('Quiere niños en casa')}</span>`);
   if(st.kidsPref==='no') r.push(`<span class="tag blue">${t('Sin niños')}</span>`);
-  if(st.language) r.push(`<span class="tag">${esc(st.language)}</span>`);
+  if(st.language) r.push(`<span class="tag">${esc(langsText(st.language))}</span>`);
   return r.join('');
 }
 
@@ -2289,9 +2340,9 @@ const emptyBox = (title, text, btns='') => `<div class="empty"><h3>${title}</h3>
 
 /* ================= Panel ================= */
 function periodBar(){
-  const ps = periodsSorted(), i = ps.findIndex(p=>p.id===ui.periodId), p = ps[i];
+  const ps = periodsLive(), i = ps.findIndex(p=>p.id===ui.periodId), p = ps[i];
   return `<div class="weekbar"><button class="icon-btn" data-act="periodPrev" aria-label="${t('Periodo anterior')}" ${i<=0?'disabled':''}>‹</button>
-    <strong style="min-width:220px">${esc(p.name)}<small style="display:block;font-family:var(--body);font-weight:400;font-size:13px;color:var(--muted)">${fmt(p.start)} – ${fmtY(p.end)} · ${pl(daysIncl(p.start,p.end), t('{n} día'), t('{n} días'))}</small></strong>
+    <strong style="min-width:220px">${esc(p.name)} ${periodTags(p)}<small style="display:block;font-family:var(--body);font-weight:400;font-size:13px;color:var(--muted)">${periodTravel(p)}${fmt(p.start)} – ${fmtY(p.end)} · ${pl(daysIncl(p.start,p.end), t('{n} día'), t('{n} días'))}</small></strong>
     <button class="icon-btn" data-act="periodNext" aria-label="${t('Periodo siguiente')}" ${i>=ps.length-1?'disabled':''}>›</button>
     <button class="btn small" data-act="periodNow">${t('Periodo actual')}</button></div>`;
 }
@@ -2333,16 +2384,14 @@ function viewPanel(){
     ${unassigned.map(s=>`<div class="alert-item"><p>${t('<b>{n}</b> no tiene familia',{n:esc(s.name)})}<small>${fmt(s.arrival)} – ${fmt(s.departure)} · ${esc(s.country||'')}</small></p><button class="btn small primary" data-act="pick" data-id="${s.id}">${t('Buscar familia')}</button></div>`).join('')}
     ${conf.map(c=>`<div class="alert-item ${c.level==='warn'?'warn':''}"><p><b>${esc(c.st.name)}</b> · ${c.f?famName(c.f):'—'}<small>${esc(c.text)}</small></p><button class="btn small" data-act="pick" data-id="${c.st.id}">${t('Revisar')}</button></div>`).join('')}
   </div>`:''}
-  ${(()=>{ const ms = monitorsIn(p), mc = monitorConflicts().filter(x=>ms.includes(x.mon)), sin = ms.filter(m=>!m.familyId), aviso = ms.filter(m=>m.familyId && m.familyId!==RES_ID && !m.notified);
+  ${(()=>{ const ms = monitorsIn(p), mc = monitorConflicts().filter(x=>ms.includes(x.mon)), sin = ms.filter(m=>!m.familyId), aviso = [];
     if(!sin.length && !mc.length && !aviso.length) return '';
     return `<h2 class="section-title">${t('Monitores del periodo')}</h2><div class="alerts">
       ${sin.map(m=>`<div class="alert-item"><p>${t('El monitor <b>{n}</b> no tiene familia',{n:esc(m.name)})}<small>${esc(m.school||'')} · ${pl(groupStudents(m).length, t('{n} alumno de su colegio'), t('{n} alumnos de su colegio'))}</small></p><button class="btn small primary" data-act="monAssign" data-id="${m.id}">${t('Buscar familia')}</button></div>`).join('')}
       ${mc.map(x=>`<div class="alert-item ${x.level==='warn'?'warn':''}"><p><b>${esc(x.mon.name)}</b> · ${x.f?famName(x.f):'—'}<small>${esc(x.text)}</small></p><button class="btn small" data-act="monAssign" data-id="${x.mon.id}">${t('Revisar')}</button></div>`).join('')}
       ${aviso.map(m=>`<div class="alert-item warn"><p>${t('La familia <b>{f}</b> aún no sabe que aloja al monitor <b>{s}</b>',{f:esc(famById(m.familyId)?.name||''), s:esc(m.name)})}</p><button class="btn small primary" data-act="mEmail" data-id="${m.id}">${t('Enviar correo')}</button></div>`).join('')}
     </div>`; })()}
-  ${pn.length ? `<h2 class="section-title">${t('Familias por avisar')}</h2><div class="alerts">${pn.slice(0,6).map(s=>{ const f = famById(s.familyId);
-      return `<div class="alert-item warn"><p>${t('La familia <b>{f}</b> aún no sabe que acoge a <b>{s}</b>',{f:esc(f.name), s:esc(s.name)})}<small>${fmt(s.arrival)} – ${fmt(s.departure)} · ${f.email?esc(f.email):t('sin correo registrado')}</small></p><button class="btn small primary" data-act="email" data-id="${s.id}">${t('Enviar correo')}</button></div>`; }).join('')}
-      ${pn.length>6?`<p class="muted" style="margin:4px 0 0">${t('Y {n} más.',{n:pn.length-6})}</p>`:''}</div>` : ''}
+  ${noticesPanelHTML()}
   ${(state.inbox||[]).length ? `<div class="alerts" style="margin-top:8px"><div class="alert-item info"><p>${pl(state.inbox.length, t('{n} respuesta de formulario pendiente de revisar'), t('{n} respuestas de formulario pendientes de revisar'))}</p><button class="btn small primary" data-act="nav" data-id="solicitudes">${t('Ver solicitudes')}</button></div></div>` : ''}
   ${(pr || noTutor || otherUnassigned || stale || autoNames || dups) ? `<div class="alerts" style="margin-top:8px">
     ${dups?`<div class="alert-item"><p>${pl(dups, t('{n} alumno parece estar duplicado'), t('{n} alumnos parecen estar duplicados'))}<small>${t('Mismo nombre o mismo documento en el mismo periodo.')}</small></p><button class="btn small primary" data-act="dupOpen">${t('Revisar y fusionar')}</button></div>`:''}
@@ -2365,7 +2414,7 @@ function viewPanel(){
 
 /* ================= Cuadro de mando ================= */
 function dashPeriods(){
-  const ps = periodsSorted(), d = todayKey();
+  const ps = periodsLive(), d = todayKey();
   if(ui.period==='todo') return ps;
   const up = ps.filter(p=>p.end>=d);
   return (up.length ? up : ps).slice(0, ui.period);
@@ -2484,6 +2533,8 @@ function viewAssign(){
   if(!state.students.length) return `<div class="head"><div><h1>${t('Asignar familias')}</h1></div></div>${emptyBox(t('No hay estudiantes registrados'), t('Añade un estudiante con sus fechas y necesidades para ver qué familias encajan.'), `<button class="btn primary" data-act="newStudent">${t('Añadir estudiante')}</button>`)}`;
   const sorted = [...state.students].sort((a,b)=>(!!a.familyId - !!b.familyId) || a.arrival.localeCompare(b.arrival));
   if(!ui.selected || !stuById(ui.selected)) ui.selected = (sorted.find(s=>!s.familyId)||sorted[0]).id;
+  const qS = norm(ui.asgQ||''), listed = qS ? sorted.filter(s=>norm([s.name, groupById(s.groupId)?.code, s.school].join(' ')).includes(qS)) : sorted;
+  const qF = norm(ui.asgFQ||''), famHit = f => !qF || norm(f.name).includes(qF);
   const st = stuById(ui.selected);
   const evals = state.families.map(f=>({f, ev:evaluate(st,f)}));
   const ok = evals.filter(x=>x.ev.ok).sort((a,b)=>b.ev.score-a.ev.score);
@@ -2494,8 +2545,9 @@ function viewAssign(){
 
   return `<div class="head"><div><h1>${t('Asignar familias')}</h1><p>${t('Las familias que no cumplen un requisito obligatorio quedan descartadas; el resto se ordena por afinidad.')}</p></div><div class="row">${assignModeSeg()}<button class="btn" data-act="newStudent">${t('Añadir estudiante')}</button></div></div>
   <div class="assign">
-    <div class="stu-list" role="list">${sorted.map(s=>`<button class="stu-btn" role="listitem" data-act="pick" data-id="${s.id}" ${s.id===st.id?'aria-current="true"':''}>
-      <span class="dot ${s.familyId?'ok':''}"></span><span><b>${esc(s.name)}</b><small>${periodById(s.periodId)?esc(periodById(s.periodId).name)+' · ':''}${fmt(s.arrival)} – ${fmt(s.departure)}${(()=>{ const m = companions(s).filter(c=>c.id!==s.id); return m.length ? ' · '+t('con {n}',{n:m.map(c=>esc(c.name.split(' ')[0])).join(', ')}) : ''; })()}</small></span></button>`).join('')}</div>
+    <div><input class="search" id="asgQ" data-input="asgQ" value="${esc(ui.asgQ||'')}" placeholder="${t('Buscar alumno, grupo o colegio…')}" style="max-width:none;width:100%;margin-bottom:8px">
+    <div class="stu-list" role="list">${listed.length?'':`<p class="muted" style="padding:10px">${t('Ningún alumno coincide')}</p>`}${listed.map(s=>`<button class="stu-btn" role="listitem" data-act="pick" data-id="${s.id}" ${s.id===st.id?'aria-current="true"':''}>
+      <span class="dot ${s.familyId?'ok':''}"></span><span><b>${esc(s.name)}</b><small>${periodById(s.periodId)?esc(periodById(s.periodId).name)+' · ':''}${fmt(s.arrival)} – ${fmt(s.departure)}${(()=>{ const m = companions(s).filter(c=>c.id!==s.id); return m.length ? ' · '+t('con {n}',{n:m.map(c=>esc(c.name.split(' ')[0])).join(', ')}) : ''; })()}</small></span></button>`).join('')}</div></div>
     <div>
       <div class="panel stu-card">
         <div class="row" style="justify-content:space-between"><h2>${esc(st.name)}</h2><div class="row"><button class="btn small" data-act="stuHistory" data-id="${st.id}">${t('Histórico')}${nStays>1?` (${pl(nStays, t('{n} estancia'), t('{n} estancias'))})`:''}</button><button class="btn small" data-act="editStudent" data-id="${st.id}">${t('Editar ficha')}</button></div></div>
@@ -2518,8 +2570,9 @@ function viewAssign(){
           <button class="btn small ${st.notified?'':'primary'}" data-act="email" data-id="${st.id}">${st.notified?t('Volver a enviar'):t('Enviar correo a la familia')}</button></div>`}
         <div class="current"><span>${cur.isResidence?t('Alojado en {n}',{n:`<b>${esc(cur.name)}</b>`}):t('Alojado con la familia {n}',{n:`<b>${esc(cur.name)}</b>`})}${cur.phone?' · '+esc(cur.phone):''}</span><button class="btn small" data-act="unassign" data-id="${st.id}">${t('Quitar asignación')}</button></div>`:''}
       </div>
-      <h2 class="section-title">${pl(ok.length, t('{n} familia compatible'), t('{n} familias compatibles'))}</h2>
-      ${ok.length ? `<div class="cands">${ok.map(({f,ev})=>`<div class="cand">
+      <input class="search" id="asgFQ" data-input="asgFQ" value="${esc(ui.asgFQ||'')}" placeholder="${t('Buscar familia por nombre…')}" style="max-width:none;width:100%;margin:18px 0 0">
+      <h2 class="section-title">${pl(ok.filter(x=>famHit(x.f)).length, t('{n} familia compatible'), t('{n} familias compatibles'))}</h2>
+      ${ok.length ? `<div class="cands">${ok.filter(x=>famHit(x.f)).map(({f,ev})=>`<div class="cand">
         <div class="score" style="--v:${ev.score};--sc:${scColor(ev.score)}" aria-label="${t('Afinidad {v} de 100',{v:ev.score})}"><span>${ev.score}</span></div>
         <div><h3>${famName(f)}</h3><span class="muted" style="font-size:13.5px">${esc(f.address||'')}</span>
           <ul class="reasons">${ev.pros.map(p=>`<li class="p">✓ ${esc(p)}</li>`).join('')}${ev.cons.map(c=>`<li class="c">! ${esc(c)}</li>`).join('')}</ul></div>
@@ -2528,7 +2581,7 @@ function viewAssign(){
         ${st.familyId===f.id ? `<button class="btn small" disabled>${t('Asignada')}</button>` : `<button class="btn ${companions(st).length>1?'':'primary'}" data-act="assign" data-id="${f.id}">${companions(st).length>1?t('Solo este alumno'):(st.familyId?t('Cambiar a esta'):t('Asignar'))}</button>`}</div>
       </div>`).join('')}</div>`
       : emptyBox(t('Ninguna familia cumple los requisitos'), t('Revisa las familias descartadas: quizá alguna pueda cambiar su disponibilidad o adaptar la dieta.'))}
-      ${bad.length ? `<details class="excluded"><summary>${pl(bad.length, t('{n} descartada'), t('{n} descartadas'))}</summary><div class="panel">${bad.map(({f,ev})=>`<div class="ex-item"><b>${esc(f.name)}</b> <span class="muted">— ${esc(ev.blocks.join(' · '))}</span></div>`).join('')}</div></details>`:''}
+      ${bad.filter(x=>famHit(x.f)).length ? `<details class="excluded"><summary>${pl(bad.filter(x=>famHit(x.f)).length, t('{n} descartada'), t('{n} descartadas'))}</summary><div class="panel">${bad.filter(x=>famHit(x.f)).map(({f,ev})=>`<div class="ex-item"><b>${esc(f.name)}</b> <span class="muted">— ${esc(ev.blocks.join(' · '))}</span></div>`).join('')}</div></details>`:''}
     </div>
   </div>`;
 }
@@ -2603,7 +2656,7 @@ function viewGrid(){
   const fams = [...state.families].sort((a,b)=>a.name.localeCompare(b.name));
   if(ui.availTab==='linea') return head + timelineHTML(fams);
   const d = todayKey();
-  const ps = periodsSorted().filter(p=>ui.showPast || p.end>=d);
+  const ps = periodsLive().filter(p=>ui.showPast || p.end>=d);
   const legend = `<div class="legend" style="margin-bottom:12px"><span><i style="background:var(--ok)"></i>${t('Encaja')}</span><span><i style="background:var(--wait)"></i>${t('Pendiente de confirmar')}</span><span><i style="background:var(--none-bg);border:1px solid var(--line)"></i>${t('Encaja en parte')}</span><span><i style="background:var(--no)"></i>${t('Sin disponibilidad')}</span></div>`;
   const toolbar = `<div class="toolbar"><label class="row" style="font-size:14px"><input type="checkbox" data-change="showPast" ${ui.showPast?'checked':''}> ${t('Mostrar periodos pasados')}</label></div>`;
   if(!ps.length) return head + toolbar + emptyBox(t('No hay periodos próximos'), t('Define en Administración los periodos en los que vienen los alumnos. El panel, la disponibilidad y las asignaciones se organizan por periodos.'), `<button class="btn primary" data-act="nav" data-id="admin">${t('Ir a Administración')}</button>`);
@@ -2648,7 +2701,7 @@ function viewAdmin(){
     const fits = state.families.filter(f=>famStatus(f,p)==='yes'), pend = state.families.filter(f=>famStatus(f,p)==='pending').length;
     const cap = fits.reduce((n,f)=>n+(Number(f.capacity)||1),0), need = Math.max(Number(p.expected)||0, studentsIn(p).length);
     const status = p.end<d ? `<span class="tag">${t('Finalizado')}</span>` : p.start<=d ? `<span class="tag green">${t('En curso')}</span>` : `<span class="tag blue">${t('Próximo')}</span>`;
-    return `<tr style="${p.end<d?'opacity:.65':''}"><td><button class="link" data-act="editPeriod" data-id="${p.id}">${esc(p.name)}</button>${p.notes?`<div class="muted" style="font-size:12.5px">${esc(p.notes)}</div>`:''}</td>
+    return `<tr style="${p.end<d?'opacity:.65':''}"><td><button class="link" data-act="editPeriod" data-id="${p.id}">${esc(p.name)}</button> ${periodTags(p)}${p.notes?`<div class="muted" style="font-size:12.5px">${esc(p.notes)}</div>`:''}</td>
       <td style="white-space:nowrap">${parse(p.start).toLocaleDateString(LOC(),{weekday:'short',day:'numeric',month:'short'})} – ${parse(p.end).toLocaleDateString(LOC(),{weekday:'short',day:'numeric',month:'short',year:'numeric'})}</td>
       <td>${pl(daysIncl(p.start,p.end), t('{n} día'), t('{n} días'))}</td><td>${p.expected||'—'}</td><td>${studs.length}</td>
       <td>${fits.length}${pend?` <span class="tag amber">+${pend} ${t('pendientes')}</span>`:''}</td>
@@ -2667,6 +2720,12 @@ function openPeriod(id){
     <label class="f">${t('Fecha de inicio (llegada)')}<input id="p_start" type="date" value="${esc(p.start)}"></label>
     <label class="f">${t('Fecha de fin (salida)')}<input id="p_end" type="date" value="${esc(p.end)}"></label>
     <label class="f">${t('Plazas previstas')}<input id="p_expected" type="number" min="0" value="${esc(p.expected)}"><span class="hint">${t('Alumnos que se esperan. Opcional')}</span></label>
+    <label class="f">${t('Tipo de programa')}${selectHTML('p_type', PROGS, p.type||'ministays')}</label>
+    <label class="f">${t('Estado')}${selectHTML('p_status', [['confirmado',t('Confirmado')],['tbc','TBC'],['cancelado',t('Cancelado')]], p.status||'confirmado')}</label>
+    <label class="f">${t('Vuelo de llegada')}<input id="p_af" value="${esc(p.arrivalFlight||'')}" placeholder="FR7153"></label>
+    <label class="f">${t('Hora de llegada')}<input id="p_at" type="time" value="${esc(p.arrivalTime||'')}"></label>
+    <label class="f">${t('Vuelo de salida')}<input id="p_df" value="${esc(p.departureFlight||'')}" placeholder="FR7154"></label>
+    <label class="f">${t('Hora de salida')}<input id="p_dt" type="time" value="${esc(p.departureTime||'')}"></label>
     <label class="f full">${t('Notas')}<textarea id="p_notes">${esc(p.notes)}</textarea></label>
     <p class="err" id="formErr" hidden></p>
   </div>
@@ -2826,7 +2885,7 @@ function openStudent(id, base){
     ${docFields('s', s)}
     <label class="f">${t('Correo')}<input id="s_email" type="email" value="${esc(s.email||'')}"><span class="hint">${t('Sirve para reconocer al alumno cuando responde un formulario')}</span></label>
     <label class="f">${t('Grupo')}<select id="s_group"><option value="">${t('Sin grupo')}</option>${(state.groups||[]).map(g=>`<option value="${g.id}" ${s.groupId===g.id?'selected':''}>${esc(groupLabel(g))}</option>`).join('')}</select></label>
-    <label class="f">${t('Nacionalidad')}<input id="s_nationality" value="${esc(s.nationality||'')}"></label>
+    <label class="f">${t('Nacionalidad')}${natSelect('s_nationality', s.nationality||'')}</label>
     <label class="f">${t('SEK o No SEK')}<select id="s_sek"><option value="">${t('Elige una opción')}</option>${['SEK','No SEK'].map(o=>`<option value="${o}" ${s.sek===o?'selected':''}>${sekLabel(o)}</option>`).join('')}</select></label>
     <label class="f">${t('Curso')}<input id="s_course" list="courses" value="${esc(s.course)}" placeholder="3º ESO"><datalist id="courses">${['1º ESO','2º ESO','3º ESO','4º ESO','1º Bachillerato','2º Bachillerato','Year 9','Year 10','Year 11','Year 12','IB Year 1','IB Year 2'].map(c=>`<option value="${c}">`).join('')}</datalist></label>
     <label class="f full">${t('Nombre del colegio de origen')}<input id="s_school" value="${esc(s.school)}"></label>
@@ -2834,12 +2893,12 @@ function openStudent(id, base){
     <label class="f">${t('Edad')}<input id="s_age" type="number" min="3" max="99" value="${esc(s.dob ? ageAt(s.dob, s.arrival||todayKey()) : s.age)}" ${s.dob?'readonly':''}><span class="hint" id="s_ageHint">${s.dob?t('Calculada con la fecha de nacimiento'):t('Rellénala solo si no tienes la fecha de nacimiento')}</span></label>
     <label class="f">${t('Sexo')}<select id="s_gender">${['chica','chico','otro'].map(g=>`<option value="${g}" ${s.gender===g?'selected':''}>${genderLabel(g)}</option>`).join('')}</select></label>
     <label class="f">${t('País de origen')}<input id="s_country" value="${esc(s.country)}"></label>
-    <label class="f">${t('Idioma principal')}<input id="s_language" value="${esc(s.language)}" placeholder="${t('inglés')}"></label>
+    <label class="f">${t('Idioma principal')}${langSelect('s_language', s.language||'')}</label>
     <label class="f full">${t('Periodo de estancia')}<select id="s_period" data-change="stuPeriod"><option value="">${t('Elige el periodo')}</option>${periodsSorted().filter(p=>p.end>=todayKey() || p.id===s.periodId).map(p=>`<option value="${p.id}" ${s.periodId===p.id?'selected':''}>${esc(periodLabel(p))}</option>`).join('')}</select>${(state.periods||[]).length?'':`<span class="hint">${t('Crea los periodos en Administración')}</span>`}</label>
     <div class="f full" id="extendBox">${extendBoxHTML(s.periodId, s.extendPeriodId)}</div>
     <label class="f">${t('Dieta')}<select id="s_diet"><option value="ninguna">${t('Sin dieta especial')}</option>${DIETS.map(d=>`<option value="${d}" ${s.diet===d?'selected':''}>${dietLabel(d)}</option>`).join('')}</select></label>
     <label class="f">${t('Alergias alimentarias')}<input id="s_food" value="${esc(s.foodAllergies)}" placeholder="${t('frutos secos…')}"></label>
-    <label class="f">${t('Tipo de estancia')}${selectHTML('s_stayType', STU_STAY(), s.stayType||'mini')}</label>
+    <label class="f">${t('Tipo de programa')}<select id="s_program"><option value="">${t('El de su periodo')}${s.periodId?` (${progLabel(periodType(periodById(s.periodId)))})`:''}</option>${PROGS.map(([k,l])=>`<option value="${k}" ${s.program===k?'selected':''}>${l}</option>`).join('')}</select></label>
     <label class="f">${t('Niños en la familia')}<select id="s_kids">${[['indiferente',t('Indiferente')],['si',t('Prefiere que haya')],['no',t('Prefiere que no haya')]].map(([k,l])=>`<option value="${k}" ${s.kidsPref===k?'selected':''}>${l}</option>`).join('')}</select></label>
     <div class="f"><span>${t('Requisitos')}</span><div class="checks"><label><input type="checkbox" id="s_pet" ${s.petAllergy?'checked':''}> ${t('Alergia a animales')}</label><label><input type="checkbox" id="s_ownRoom" ${s.ownRoom?'checked':''}> ${t('Necesita habitación individual')}</label><label><input type="checkbox" id="s_smoke" ${s.smokeFree?'checked':''}> ${t('Casa sin humo')}</label></div></div>
     <div class="f full"><span>${t('Intereses y aficiones')}</span>${checksHTML('s_interest', INTERESTS(), s.interests)}</div>
@@ -2889,7 +2948,8 @@ function openReview(stId){
     <div class="row"><button class="btn" data-act="close">${t('Cancelar')}</button><button class="btn primary" data-act="saveReview" data-id="${st.id}">${t('Guardar valoración')}</button></div></div>`;
   showM();
 }
-function openEmail(stId){
+function openEmail(stId){ return openNoticeFor(stuById(stId)); }
+function openEmailOld(stId){
   const st = stuById(stId), f = famById(st.familyId);
   if(!f) return toast(t('Asigna una familia antes de avisarla'));
   if(f.isResidence) return toast(t('La residencia no necesita aviso por correo'));
@@ -3107,7 +3167,8 @@ function loadDemo(){
     {id:uid(), role:'monitor', name:'Katrin Vogel', email:'k.vogel@gym-amrhein.de', phone:'+49 151 2345 678', gender:'chica', school:'Gymnasium Am Rhein', sek:'No SEK', country:L2('Alemania','Germany'), language:L2('alemán','German'), periodId:PA.id, diet:'ninguna', foodAllergies:'', petAllergy:false, smokeFree:true, ownRoom:true, notes:'', familyId:null},
     {id:uid(), role:'monitor', name:'Siobhan Kelly', email:'s.kelly@sekdublin.ie', phone:'+353 87 111 2233', gender:'chica', school:'SEK Dublin', sek:'SEK', country:L2('Irlanda','Ireland'), language:L2('inglés','English'), periodId:PA.id, diet:'sin gluten', foodAllergies:'', petAllergy:false, smokeFree:true, ownRoom:true, notes:'', familyId:null}
   ];
-  syncStays();
+  syncStays(); delete state.mailLog; migrate29();
+  state.families.forEach((f,i)=>{ if(i%3===0 && !f.types.includes('summer')) f.types.push('summer'); if(i%2===0) f.types.push('monitors'); });
   save(); render(); toast(t('Datos de ejemplo cargados'));
 }
 
@@ -3141,7 +3202,7 @@ const actions = {
     if(!name) return formError(t('Escribe el nombre del periodo.'));
     if(!start || !end) return formError(t('Indica las fechas de inicio y fin.'));
     if(end <= start) return formError(t('La fecha de fin tiene que ser posterior a la de inicio.'));
-    const data = {name, start, end, expected:val('p_expected'), notes:val('p_notes')};
+    const data = {name, start, end, expected:val('p_expected'), notes:val('p_notes'), type:val('p_type'), status:val('p_status'), arrivalFlight:val('p_af').toUpperCase(), arrivalTime:val('p_at'), departureFlight:val('p_df').toUpperCase(), departureTime:val('p_dt')};
     if(id) Object.assign(periodById(id), data); else { const p = {id:uid(), ...data}; state.periods.push(p); }
     const dropped = syncStays(); modal.close(); save(); render();
     toast(dropped ? t('Periodo guardado. {n} ampliaciones se han quitado porque los periodos ya no son seguidos.',{n:dropped}) : (id?t('Periodo guardado'):t('Periodo añadido'))); },
@@ -3163,7 +3224,7 @@ const actions = {
   stuFilter: id => { ui.stuFilter = id; render(); },
   period: id => { ui.period = id==='todo' ? 'todo' : Number(id); render(); },
   assign: id => { const s = stuById(ui.selected); s.familyId = id; delete s.notified; save(); render();
-    openEmail(s.id); toast(t('{s} asignado a la familia {f}',{s:s.name, f:famById(id).name})); },
+    toast(t('{s} asignado a la familia {f}. Avisa a la familia desde «Familias por avisar» cuando esté completa.',{s:s.name, f:famById(id).name})); },
   unassign: id => { const s = stuById(id); s.familyId = null; delete s.notified; save(); render(); toast(t('Asignación quitada')); },
   saveFamily: id => saveFamilyAction(id),
   kidAdd: () => { kidsDraft.push({name:'', sex:'', dob:'', home:true}); document.getElementById('kidsBox').innerHTML = kidsEditorHTML(); },
@@ -3174,8 +3235,8 @@ const actions = {
     const periodId = val('s_period'); if(!periodId) return formError(t('Elige el periodo de estancia del alumno.'));
     const ext = document.getElementById('s_extend'), extendPeriodId = ext && ext.checked ? ext.value : null;
     const {arrival, departure} = stayDates({periodId, extendPeriodId});
-    const data = {name, firstName, lastName, nameAuto:false, sek:val('s_sek'), school:val('s_school'), course:val('s_course'), age:Number(val('s_age')), gender:val('s_gender'), country:val('s_country'), language:val('s_language'), periodId, extendPeriodId, arrival, departure,
-      diet:val('s_diet'), foodAllergies:val('s_food'), kidsPref:val('s_kids'), stayType:val('s_stayType'), petAllergy:chk('s_pet'), smokeFree:chk('s_smoke'), notes:val('s_notes'), groupId:val('s_group')||null, dob:val('s_dob'), nationality:val('s_nationality'), docType:val('s_docType') || docTypeFrom('', val('s_docId')), docId:val('s_docId').toUpperCase().replace(/\s+/g,''), envAllergies:val('s_env'), medical:document.getElementById('s_medical').value.trim(), interests:checked('s_interest'), ownRoom:chk('s_ownRoom'), tutorId:val('s_tutor')||null, email:val('s_email').toLowerCase(), priorities:chk('prioOn') ? [...prioDraft] : []};
+    const data = {name, firstName, lastName, nameAuto:false, sek:val('s_sek'), school:val('s_school'), course:val('s_course'), age:Number(val('s_age')), gender:val('s_gender'), country:val('s_country'), language:pickVal('s_language'), periodId, extendPeriodId, arrival, departure,
+      diet:val('s_diet'), foodAllergies:val('s_food'), kidsPref:val('s_kids'), program:val('s_program'), petAllergy:chk('s_pet'), smokeFree:chk('s_smoke'), notes:val('s_notes'), groupId:val('s_group')||null, dob:val('s_dob'), nationality:pickVal('s_nationality'), docType:val('s_docType') || docTypeFrom('', val('s_docId')), docId:val('s_docId').toUpperCase().replace(/\s+/g,''), envAllergies:val('s_env'), medical:document.getElementById('s_medical').value.trim(), interests:checked('s_interest'), ownRoom:chk('s_ownRoom'), tutorId:val('s_tutor')||null, email:val('s_email').toLowerCase(), priorities:chk('prioOn') ? [...prioDraft] : []};
     if(data.dob) data.age = ageAt(data.dob, data.arrival);
     const share = checked('s_share');
     if(id) Object.assign(stuById(id), data);
@@ -3338,7 +3399,7 @@ const studentQuestions = () => [
   ['petAllergy','Are you allergic to animals? / ¿Tienes alergia a los animales?','choice',true,YN],
   ['foodAllergies','Food allergies (leave blank if none) / Alergias alimentarias (en blanco si no tienes)','text',false],
   ['diet','Diet / Dieta','choice',true,['No special diet / Sin dieta especial','Vegetarian / Vegetariana','Vegan / Vegana','Gluten-free / Sin gluten','Lactose-free / Sin lactosa','Halal','Kosher']],
-  ['stayType','Type of stay / Tipo de estancia','choice',false,['Ministay / Estancia corta','Full year / Curso completo']],
+  ['program','Programme / Programa','choice',false,PROGS.map(x=>x[1])],
   ['kidsPref','Children in the host family / Niños en la familia','choice',true,["I'd like children / Prefiero que haya niños",'No preference / Me da igual',"I'd rather not / Prefiero que no haya niños"]],
   ['smokeFree','Do you need a smoke-free home? / ¿Necesitas una casa sin humo?','choice',true,YN],
   ['priorities','Rank what matters most to you in a host family / Ordena lo que más te importa de una familia','ranking',true,PRIOS().map(p=>p[2])],
@@ -3368,9 +3429,9 @@ const familyQuestions = () => [
   ['religion','Religion (optional) / Religión (opcional)','text',false,null,['Religión']],
   ['instruments','Musical instruments at home / Instrumentos musicales en casa','text',false,null,['Instrumentos']],
   ['bedrooms','Number of bedrooms / Número de dormitorios','number',false,null,['Dormitorios de la casa']],
-  ['capacity','How many students can you host at once? / ¿Cuántos estudiantes podéis acoger a la vez?','number',true,null,['Plazas (a confirmar)','Plazas']],
+  ['rooms','Rooms for students / Habitaciones para estudiantes','number',false,null,['Habitaciones para estudiantes','Habitaciones','Rooms for students','Rooms']],
+  ['capacity','Beds for students / Camas para estudiantes','number',true,null,['Camas para estudiantes','Beds for students','Plazas (a confirmar)','Plazas','Camas','Beds']],
   ['roomType',"Student's bedroom / Habitación del estudiante",'choice',true,['Single room / Individual','Shared room (2+ beds) / Compartida (2 o más camas)','Bunk beds / Litera'],['Habitación del estudiante']],
-  ['beds','Beds for students / Camas para estudiantes','number',false,null,['Camas']],
   ['ownBath','Does the student have their own bathroom? / ¿Tiene el estudiante baño propio?','choice',false,YN,['Baño propio']],
   ['pets','Do you have pets? / ¿Tenéis mascotas?','choice',true,YN,['Mascotas (Sí/No)']],
   ['petTypes','Which kind of pets? / ¿Qué tipo de mascotas?','multi',false,['Dog / Perro','Cat / Gato','Other (fish, rabbits…) / Otros (peces, conejos…)'],[]],
@@ -3380,7 +3441,10 @@ const familyQuestions = () => [
   ['languages','Languages spoken at home / Idiomas que se hablan en casa','text',true,null,['Idiomas en casa']],
   ['diets','Diets you can offer / Dietas que podéis ofrecer','multi',false,['Vegetarian / Vegetariana','Vegan / Vegana','Gluten-free / Sin gluten','Lactose-free / Sin lactosa','Halal','Kosher'],['Dietas que ofrecen (app)']],
   ['allergiesOk','Food allergies you can cater for / Alergias alimentarias que podéis atender','multi',false,['Nuts / Frutos secos','Coeliac / Celiaquía','Lactose / Lactosa','Egg / Huevo','Fish & shellfish / Pescado y marisco','Other, to discuss / Otras, a consultar'],['Alergias / intolerancias que pueden atender']],
-  ['stayType','Type of stays you can offer / Tipo de estancias que podéis ofrecer','choice',true,['Full year / Curso completo','Ministays / Estancias cortas','Both / Ambas'],['Tipo de disponibilidad','Tipo de estancias']],
+  ['types','Programmes you can host / Programas que podéis acoger','multi',true,FAM_PROGS.map(x=>x[1]),['Tipos de programa','Tipo de disponibilidad','Tipo de estancias','Programmes','Types']],
+  ['adultPref','Adults you can host (group leaders) / Adultos que podéis acoger (monitores)','choice',false,['Adults (female & male) / Adultos (mujeres y hombres)','Adults female only / Solo mujeres adultas','Adults male only / Solo hombres adultos'],['Acogen a adultos','Adultos']],
+  ['adult1','Adult 1: name / Adulto 1: nombre','text',false,null,['Adulto 1']],['adult1Garda','Adult 1: Garda vetting / Adulto 1: Garda vetting','text',false,null,['Adulto 1 Garda']],['adult1Exp','Adult 1: Garda expiry / Adulto 1: caducidad del Garda','date',false,null,['Adulto 1 caducidad']],
+  ['adult2','Adult 2: name / Adulto 2: nombre','text',false,null,['Adulto 2']],['adult2Garda','Adult 2: Garda vetting / Adulto 2: Garda vetting','text',false,null,['Adulto 2 Garda']],['adult2Exp','Adult 2: Garda expiry / Adulto 2: caducidad del Garda','date',false,null,['Adulto 2 caducidad']],
   ['gender','You can host / Podéis acoger a','choice',true,['Boys and girls / Chicos y chicas','Girls only / Solo chicas','Boys only / Solo chicos'],[]],
   ['hostYears','How many years have you hosted with SEK? (0 if first time) / ¿Cuántos años lleváis acogiendo con SEK? (0 si es la primera vez)','number',false,null,['Años con SEK']],
   ['experience','Hosting experience / Experiencia acogiendo','text',false,null,['Experiencia acogiendo']],
@@ -3509,7 +3573,7 @@ function buildItem(r, headers){
     const sp = (m.firstName || m.lastName) ? {firstName:s('firstName'), lastName:s('lastName')} : splitName(s('name'));
     const data = {name:joinName(sp.firstName, sp.lastName) || s('name'), firstName:sp.firstName, lastName:sp.lastName, email:s('email').toLowerCase(), dob:m.dob?importDate(g('dob')):'', age:Number(s('age')) || (m.dob && importDate(g('dob')) ? ageAt(importDate(g('dob'))) : ''), gender:genderFrom(s('gender')), country:s('country'), language:s('language'),
       school:s('school'), sek:m.sek?(isYes(g('sek'))?'SEK':'No SEK'):'', course:s('course'), ...splitAllergies(s('foodAllergies'), isYes(g('petAllergy'))),
-      diet:dietFrom(s('diet')), kidsPref:kidsFrom(s('kidsPref')), smokeFree:isYes(g('smokeFree')), priorities:prioFrom(g('priorities')), extendRequested:isYes(g('extend')), notes:s('notes'), interests:m.interests?interestsFromOptions(g('interests')):[], ownRoom:isYes(g('ownRoom')), stayType:m.stayType?stuStayFrom(s('stayType')):''};
+      diet:dietFrom(s('diet')), kidsPref:kidsFrom(s('kidsPref')), smokeFree:isYes(g('smokeFree')), priorities:prioFrom(g('priorities')), extendRequested:isYes(g('extend')), notes:s('notes'), interests:m.interests?interestsFromOptions(g('interests')):[], ownRoom:isYes(g('ownRoom')), program:m.program?progFrom(s('program')):''};
     if(!data.name) warn.push(t('Falta el nombre'));
     if(!data.email) warn.push(t('Falta el correo'));
     if(m.consent && !s('consent')) warn.push(t('No ha aceptado el tratamiento de datos'));
@@ -3537,8 +3601,8 @@ function buildItem(r, headers){
     petTypes: has('petTypes') ? petTypesFrom(s('petTypes')) : (petsDesc ? petTypesFrom(petsDesc) : undefined),
     petWhere: opt('petWhere',()=>petWhereFrom(s('petWhere'))), smokeLevel:opt('smokers',()=>smokeFrom(s('smokers'))), languages:s('languages'),
     diets:splitMulti(g('diets')).map(dietFrom).filter(d=>d!=='ninguna'), allergiesOk:opt('allergiesOk',()=>allergiesOkFrom(s('allergiesOk'))),
-    gender:opt('gender',()=>famGenderFrom(s('gender'))), stayType:opt('stayType',()=>stayTypeFrom(s('stayType'))||undefined), familyStatus:opt('familyStatus',()=>statusFrom(s('familyStatus'))), professions:s('professions'), nationality:s('nationality'),
-    otherAdults:s('otherAdults'), religion:s('religion'), instruments:s('instruments'), bedrooms:Number(s('bedrooms'))||'', roomType:room.roomType, beds:has('beds')&&Number(s('beds')) ? Number(s('beds')) : room.beds,
+    gender:opt('gender',()=>famGenderFrom(s('gender'))), types:opt('types',()=>{ const x = typesFrom(s('types')); return x.length ? x : undefined; }), adultPref:opt('adultPref',()=>adultPrefFrom(s('adultPref'))||undefined), adults:(()=>{ const a = [1,2].map(n=>({id:uid(), name:s('adult'+n), relation:'', garda:gardaKeyFrom(s('adult'+n+'Garda')), expiry:importDate(g('adult'+n+'Exp'))})).filter(x=>x.name||x.garda); return a.length ? a : undefined; })(), familyStatus:opt('familyStatus',()=>statusFrom(s('familyStatus'))), professions:s('professions'), nationality:s('nationality'),
+    otherAdults:s('otherAdults'), religion:s('religion'), instruments:s('instruments'), bedrooms:Number(s('bedrooms'))||'', roomType:room.roomType, rooms:has('rooms')&&Number(s('rooms')) ? Number(s('rooms')) : undefined,
     ownBath:opt('ownBath',()=>/^(s[ií]|yes|y\b|true)/i.test(s('ownBath'))), hostYears:has('hostYears')&&s('hostYears')!=='' ? Number(s('hostYears')) : exp.hostYears, firstTime:has('hostYears')&&s('hostYears')==='0' ? true : exp.firstTime,
     experience:s('experience'), interests:opt('interests',()=>interestsFromOptions(g('interests'))), interestsNotes: has('interests') && !String(g('interests')).includes(' / ') ? s('interests') : '',
     intro:s('intro'), profileUrl:s('profileUrl'), periodIds, ranges, notes:s('notes')};
@@ -3621,7 +3685,7 @@ function acceptItem(it){
   if(it.type==='student'){
     if(!periodById(it.periodId)) return false;
     const fields = {name:d.name, firstName:d.firstName ?? splitName(d.name).firstName, lastName:d.lastName ?? splitName(d.name).lastName, nameAuto:false, email:d.email, age:d.age, dob:d.dob||'', ...(d.docId?{docId:d.docId, docType:d.docType||''}:{}), gender:d.gender, country:d.country, language:d.language, school:d.school, sek:d.sek, course:d.course,
-      petAllergy:d.petAllergy, foodAllergies:d.foodAllergies, diet:d.diet, kidsPref:d.kidsPref, smokeFree:d.smokeFree, priorities:d.priorities, extendRequested:d.extendRequested, notes:d.notes, interests:d.interests||[], ownRoom:!!d.ownRoom, stayType:d.stayType||''};
+      petAllergy:d.petAllergy, foodAllergies:d.foodAllergies, diet:d.diet, kidsPref:d.kidsPref, smokeFree:d.smokeFree, priorities:d.priorities, extendRequested:d.extendRequested, notes:d.notes, interests:d.interests||[], ownRoom:!!d.ownRoom, program:d.program||''};
     const same = it.match && staysOf(it.match).find(s=>s.periodId===it.periodId);
     if(same){ Object.entries(fields).forEach(([k,v])=>{ if(v!=='' && v!=null && !(Array.isArray(v) && !v.length)) same[k] = v; }); if(d.tutorId) same.tutorId = d.tutorId; }
     else { const prev = it.match ? staysOf(it.match).slice(-1)[0] : null;
@@ -3766,7 +3830,7 @@ if('serviceWorker' in navigator && /^https?:$/.test(location.protocol) && !windo
     window.addEventListener('focus', check);
   }).catch(()=>{});
 }
-const APP_VERSION = 28;
+const APP_VERSION = 29;
 function showUpdateBar(){
   if(document.getElementById('updBar')) return;
   const d = document.createElement('div'); d.id = 'updBar'; d.className = 'update-bar'; d.setAttribute('role','status');
@@ -3776,7 +3840,7 @@ function showUpdateBar(){
 actions.appReload = () => location.reload();
 /* ================= Trabajo en equipo: archivo compartido en una carpeta sincronizada ================= */
 const SHARED_FILE = 'acogida-datos.json';
-const COLS = ['families','students','tutors','periods','inbox','monitors','groups','residences'];
+const COLS = ['families','students','tutors','periods','inbox','monitors','groups','residences','mailLog'];
 const MODE_KEY = 'acogida-modo', USER_KEY = 'acogida-usuario', LB_KEY = 'acogida-ultima-copia';
 let dirHandle = null, userName = '', base = null, tombs = {}, metaU = {mail:0, ff:0}, lastMod = -1;
 let syncing = false, syncAgain = false, syncTimer = null, lastSyncAt = 0, lastSavedBy = '', lastSavedAt = 0, syncErr = '', syncConflicts = [], deferRender = false;
@@ -4042,8 +4106,10 @@ function evaluateMonitor(m, f){
   if(here.length >= cap) blocks.push(t('Sin plazas libres ({b}/{c} ocupadas)',{b:here.length,c:cap}));
   const studs = here.filter(g=>!g.role), mons = here.filter(g=>g.role==='monitor');
   const own = studs.filter(s=>sameParty(s, m)), other = studs.filter(s=>!sameParty(s, m));
-  if(!own.length) blocks.push(t('No acoge a ningún alumno de su colegio en esas fechas'));
-  else { score += 20 + Math.min(10, own.length*5); pros.push(t('Acoge a {n} de sus alumnos: {l}',{n:own.length, l:own.map(s=>s.name).join(', ')})); }
+  if(f.adultPref==='mujeres' && m.gender==='chico') blocks.push(t('Solo acoge mujeres adultas'));
+  if(f.adultPref==='hombres' && m.gender==='chica') blocks.push(t('Solo acoge hombres adultos'));
+  if(Array.isArray(f.types) && f.types.length){ if(f.types.includes('monitors')){ score += 5; pros.push(t('Acepta monitores (Monitors)')); } else { score -= 15; cons.push(t('La familia no tiene marcado «Monitors»')); } }
+  if(own.length){ score += 20 + Math.min(10, own.length*5); pros.push(t('Acoge a {n} de sus alumnos: {l}',{n:own.length, l:own.map(s=>s.name).join(', ')})); }
   if(other.length) blocks.push(t('Acoge a alumnos de otro colegio en esas fechas: {l}',{l:other.map(s=>`${s.name} (${s.school||'—'})`).join(', ')}));
   const otherMon = mons.filter(x=>!sameParty(x, m));
   if(otherMon.length) blocks.push(t('Ya aloja a un monitor de otro colegio: {l}',{l:otherMon.map(x=>x.name).join(', ')}));
@@ -4105,13 +4171,13 @@ function openMonitor(id){
     <label class="f">${t('Teléfono')}<input id="mo_phone" type="tel" value="${esc(m.phone)}"></label>
     <label class="f">${t('Grupo')}<select id="mo_group"><option value="">${t('Sin grupo')}</option>${(state.groups||[]).map(g=>`<option value="${g.id}" ${m.groupId===g.id?'selected':''}>${esc(groupLabel(g))}</option>`).join('')}</select></label>
     <label class="f">${t('Fecha de nacimiento')}<input id="mo_dob" type="date" value="${esc(m.dob||'')}"></label>
-    <label class="f">${t('Nacionalidad')}<input id="mo_nationality" value="${esc(m.nationality||'')}"></label>
+    <label class="f">${t('Nacionalidad')}${natSelect('mo_nationality', m.nationality||'')}</label>
     <label class="f">${t('Sexo')}<select id="mo_gender"><option value="">—</option>${['chica','chico'].map(g=>`<option value="${g}" ${m.gender===g?'selected':''}>${g==='chica'?t('Mujer'):t('Hombre')}</option>`).join('')}</select></label>
     <label class="f full">${t('Colegio del grupo')}<input id="mo_school" list="monSchools" value="${esc(m.school)}"><datalist id="monSchools">${schools.map(s=>`<option value="${esc(s)}">`).join('')}</datalist><span class="hint">${t('Tiene que coincidir con el colegio de origen de sus alumnos')}</span></label>
     <label class="f">${t('SEK o No SEK')}<select id="mo_sek"><option value="">—</option>${['SEK','No SEK'].map(o=>`<option value="${o}" ${m.sek===o?'selected':''}>${sekLabel(o)}</option>`).join('')}</select></label>
     <label class="f">${t('País de origen')}<input id="mo_country" value="${esc(m.country)}"></label>
     <label class="f full">${t('Periodo de estancia')}<select id="mo_period"><option value="">${t('Elige el periodo')}</option>${periodsSorted().filter(p=>p.end>=todayKey()||p.id===m.periodId).map(p=>`<option value="${p.id}" ${m.periodId===p.id?'selected':''}>${esc(periodLabel(p))}</option>`).join('')}</select></label>
-    <label class="f">${t('Idioma principal')}<input id="mo_language" value="${esc(m.language)}"></label>
+    <label class="f">${t('Idioma principal')}${langSelect('mo_language', m.language||'')}</label>
     <label class="f">${t('Dieta')}<select id="mo_diet"><option value="ninguna">${t('Sin dieta especial')}</option>${DIETS.map(d=>`<option value="${d}" ${m.diet===d?'selected':''}>${dietLabel(d)}</option>`).join('')}</select></label>
     <label class="f">${t('Alergias alimentarias')}<input id="mo_food" value="${esc(m.foodAllergies)}"></label>
     <div class="f"><span>${t('Requisitos')}</span><div class="checks"><label><input type="checkbox" id="mo_pet" ${m.petAllergy?'checked':''}> ${t('Alergia a animales')}</label><label><input type="checkbox" id="mo_smoke" ${m.smokeFree?'checked':''}> ${t('Casa sin humo')}</label><label><input type="checkbox" id="mo_room" ${m.ownRoom?'checked':''}> ${t('Necesita habitación individual')}</label></div></div>
@@ -4132,7 +4198,7 @@ function openMonitorAssign(id){
   const g = groupStudents(m), unassigned = g.filter(s=>!s.familyId);
   modal.innerHTML = `${mHead(t('Familia para {n}',{n:esc(m.name)}))}
   <div class="m-body" style="display:block">
-    <div class="notice">${t('Un monitor solo puede alojarse con una familia que acoge a alumnos de su colegio ({s}) en esas fechas, y nunca con una que acoge a alumnos de otro colegio.',{s:esc(m.school||'—')})}</div>
+    <div class="notice">${t('Un monitor puede alojarse solo o con alumnos y monitores de su grupo ({s}), pero nunca con alumnos ni monitores de otro grupo en las mismas fechas.',{s:esc(m.school||'—')})}</div>
     ${unassigned.length?`<div class="notice warn" style="margin-top:8px">${pl(unassigned.length, t('{n} alumno de su colegio todavía no tiene familia: asígnalo antes para ver más opciones.'), t('{n} alumnos de su colegio todavía no tienen familia: asígnalos antes para ver más opciones.'))}</div>`:''}
     ${resActive() && m.familyId!==RES_ID ? (()=>{ const b = residenceFit([m]); return `<div class="tutor-box"><span>${t('Residencia')}${b.length?` · <span class="muted">${esc(b[0])}</span>`:''}</span>${b.length?'':`<button class="btn small" data-act="resAssignMon" data-id="${m.id}">${t('Asignar a la residencia')}</button>`}</div>`; })() : ''}
     ${m.familyId?`<div class="current" style="margin-top:10px"><span>${t('Alojado con la familia {n}',{n:`<b>${esc(famById(m.familyId)?.name||'—')}</b>`})}</span><button class="btn small" data-act="monUnassign" data-id="${m.id}">${t('Quitar asignación')}</button></div>`:''}
@@ -4202,14 +4268,14 @@ Object.assign(actions, {
     if(!val('mo_school')) return formError(t('Indica el colegio del grupo.'));
     const periodId = val('mo_period'); if(!periodId) return formError(t('Elige el periodo de estancia.'));
     const p = periodById(periodId);
-    const data = {role:'monitor', name, firstName, lastName, nameAuto:false, email:val('mo_email').toLowerCase(), phone:val('mo_phone'), gender:val('mo_gender'), school:val('mo_school'), sek:val('mo_sek'), country:val('mo_country'), language:val('mo_language'),
-      periodId, arrival:p.start, departure:p.end, diet:val('mo_diet'), foodAllergies:val('mo_food'), petAllergy:chk('mo_pet'), smokeFree:chk('mo_smoke'), ownRoom:chk('mo_room'), notes:val('mo_notes'), groupId:val('mo_group')||null, dob:val('mo_dob'), nationality:val('mo_nationality'), docType:val('mo_docType') || docTypeFrom('', val('mo_docId')), docId:val('mo_docId').toUpperCase().replace(/\s+/g,''), envAllergies:val('mo_env'), medical:document.getElementById('mo_medical').value.trim(), tbc:false};
+    const data = {role:'monitor', name, firstName, lastName, nameAuto:false, email:val('mo_email').toLowerCase(), phone:val('mo_phone'), gender:val('mo_gender'), school:val('mo_school'), sek:val('mo_sek'), country:val('mo_country'), language:pickVal('mo_language'),
+      periodId, arrival:p.start, departure:p.end, diet:val('mo_diet'), foodAllergies:val('mo_food'), petAllergy:chk('mo_pet'), smokeFree:chk('mo_smoke'), ownRoom:chk('mo_room'), notes:val('mo_notes'), groupId:val('mo_group')||null, dob:val('mo_dob'), nationality:pickVal('mo_nationality'), docType:val('mo_docType') || docTypeFrom('', val('mo_docId')), docId:val('mo_docId').toUpperCase().replace(/\s+/g,''), envAllergies:val('mo_env'), medical:document.getElementById('mo_medical').value.trim(), tbc:false};
     state.monitors = state.monitors||[];
     if(id){ const m = monById(id); if(m.periodId!==periodId) delete m.notified; Object.assign(m, data); } else state.monitors.push({id:uid(), familyId:null, ...data});
     modal.close(); save(); render(); toast(id?t('Monitor guardado'):t('Monitor añadido')); },
   deleteMonitor: (id, el) => { if(!armed(el, t('Pulsa otra vez para eliminar'))) return; state.monitors = state.monitors.filter(m=>m.id!==id); modal.close(); save(); render(); toast(t('Monitor eliminado')); },
   monAssign: id => openMonitorAssign(id),
-  monAssignTo: v => { const [mid, fid] = v.split('|'); const m = monById(mid); m.familyId = fid; delete m.notified; save(); render(); openMonitorEmail(mid); toast(t('{s} asignado a la familia {f}',{s:m.name, f:famById(fid).name})); },
+  monAssignTo: v => { const [mid, fid] = v.split('|'); const m = monById(mid); m.familyId = fid; delete m.notified; save(); render(); modal.close(); toast(t('{s} asignado a la familia {f}',{s:m.name, f:famById(fid).name})); },
   monUnassign: id => { const m = monById(id); m.familyId = null; delete m.notified; save(); render(); openMonitorAssign(id); toast(t('Asignación quitada')); },
   mEmail: id => openMonitorEmail(id),
   mSend: id => { const m = monById(id), {f, tutors} = monitorMail(m);
@@ -4224,7 +4290,7 @@ document.addEventListener('change', e => { if(e.target.dataset && e.target.datas
 /* ================= Carga por lotes (CSV o Excel) ================= */
 const STU_ALIASES = {name:['Nombre y apellidos','Nombre completo','Alumno','Estudiante'], firstName:['Nombre','First name','Name'], lastName:['Apellidos','Apellido','Surname','Surnames'], email:['Correo','Email'], dob:['Fecha de nacimiento','DOB','Date of birth','Nacimiento'], age:['Edad'], gender:['Sexo'], country:['País','Pais'], language:['Idioma principal','Idioma'],
   school:['Colegio de origen','Colegio'], sek:['SEK o No SEK','SEK'], course:['Curso'], petAllergy:['Alergia a animales'], foodAllergies:['Alergias alimentarias'], diet:['Dieta'],
-  kidsPref:['Niños en la familia'], stayType:['Tipo de estancia','Tipo'], smokeFree:['Casa sin humo'], ownRoom:['Habitación individual'], interests:['Intereses'], priorities:['Prioridades'], notes:['Observaciones']};
+  kidsPref:['Niños en la familia'], program:['Tipo de programa','Programa','Programme','Tipo de estancia','Tipo'], smokeFree:['Casa sin humo'], ownRoom:['Habitación individual'], interests:['Intereses'], priorities:['Prioridades'], notes:['Observaciones']};
 const studentBatchQuestions = () => [...studentQuestions().filter(q=>!['consent','extend'].includes(q[0])).map(q=>{ const c = [...q]; while(c.length<5) c.push(null); c[5] = STU_ALIASES[q[0]]||[]; c[3] = ['firstName'].includes(q[0]); return c; }),
   ['period','Period / Periodo','text',false,null,['Periodo']], ['tutor','Tutor','text',false,null,['Tutor','Tutor de seguimiento']],
   ['docType','Document type / Tipo de documento','text',false,null,['Tipo de documento','Document type','Tipo documento']],
@@ -4232,10 +4298,10 @@ const studentBatchQuestions = () => [...studentQuestions().filter(q=>!['consent'
   ['group','Group code / Código de grupo','text',false,null,['Grupo','Código de grupo','Group','Code']],
   ['share','Shares a home with / Comparte alojamiento con','text',false,null,['Comparte alojamiento con','Compartir alojamiento','Compartir aloj.','Sharing with','Compañeros']]];
 const familyBatchQuestions = () => familyQuestions().filter(q=>q[0]!=='consent').map(q=>{ const c = [...q]; while(c.length<6) c.push(null); c[5] = [...(c[5]||[])];
-  if(q[0]==='children') c[5].push('Hijos'); if(q[0]==='gender') c[5].push('Acogen a'); if(q[0]==='notes') c[5].push('Observaciones'); if(q[0]==='periods') c[5].push('Periodos en los que puede acoger','Periodos');
+  if(q[0]==='children') c[5].push('Hijos'); if(q[0]==='gender') c[5].push('Acogen a chicos','Acogen a alumnos'); if(q[0]==='notes') c[5].push('Observaciones'); if(q[0]==='periods') c[5].push('Periodos en los que puede acoger','Periodos');
   if(q[0]==='capacity') c[5].push('Plazas'); if(q[0]==='diets') c[5].push('Dietas que ofrecen'); if(q[0]==='allergiesOk') c[5].push('Alergias que pueden atender'); if(q[0]==='name') c[5].push('Apellidos'); c[3] = q[0]==='name'; return c; });
-const STU_TEMPLATE = ['Nombre','Apellidos','Tipo de documento (DNI/NIE/Pasaporte)','DNI o pasaporte (número)','Fecha de nacimiento (dd/mm/aaaa)','Correo','Sexo (chica/chico)','País','Idioma principal','Colegio de origen','SEK o No SEK','Curso','Periodo','Alergia a animales (sí/no)','Alergias alimentarias','Dieta (ninguna/vegetariana/vegana/sin gluten/sin lactosa/halal/kosher)','Tipo de estancia (Ministay/Full Year)','Niños en la familia (sí/no/indiferente)','Casa sin humo (sí/no)','Habitación individual (sí/no)','Intereses (separados por ;)','Prioridades (separadas por ;, la primera es la más importante)','Tutor','Grupo (código)','Comparte alojamiento con (nombres separados por comas)','Observaciones'];
-const FAM_TEMPLATE = ['Familia (apellidos)','Persona de contacto','Correo','Móvil','Móvil 2','Dirección','Zona','Eircode','Parada de bus','Plazas','Dormitorios de la casa','Habitación del estudiante (individual/compartida/litera)','Camas','Baño propio (sí/no)','Hijos (nombre, chico/chica, dd/mm/aaaa; …)','Otros adultos en casa','Mascotas (sí/no)','Mascotas: detalle','Mascotas: dónde (dentro/fuera/apartadas)','Fumadores (no/fuera/dentro)','Idiomas en casa','Dietas que ofrecen (separadas por ;)','Alergias / intolerancias que pueden atender','Tipo de disponibilidad (Full Year/Ministays/Ambas)','Acogen a (chicos y chicas/solo chicas/solo chicos)','Situación familiar','Profesiones','Nacionalidad','Religión','Instrumentos','Años con SEK','Experiencia acogiendo','Intereses y actividades','Periodos en los que puede acoger (separados por ;)','Observaciones'];
+const STU_TEMPLATE = ['Nombre','Apellidos','Tipo de documento (DNI/NIE/Pasaporte)','DNI o pasaporte (número)','Fecha de nacimiento (dd/mm/aaaa)','Correo','Sexo (chica/chico)','País','Idioma principal','Colegio de origen','SEK o No SEK','Curso','Periodo','Alergia a animales (sí/no)','Alergias alimentarias','Dieta (ninguna/vegetariana/vegana/sin gluten/sin lactosa/halal/kosher)','Tipo de programa (Ministays/Full Year/Summer/Immersion)','Niños en la familia (sí/no/indiferente)','Casa sin humo (sí/no)','Habitación individual (sí/no)','Intereses (separados por ;)','Prioridades (separadas por ;, la primera es la más importante)','Tutor','Grupo (código)','Comparte alojamiento con (nombres separados por comas)','Observaciones'];
+const FAM_TEMPLATE = ['Familia (apellidos)','Persona de contacto','Correo','Móvil','Móvil 2','Dirección','Zona','Eircode','Parada de bus','Habitaciones para estudiantes','Camas para estudiantes','Dormitorios de la casa','Habitación del estudiante (individual/compartida/litera)','Baño propio (sí/no)','Hijos (nombre, chico/chica, dd/mm/aaaa; …)','Otros adultos en casa','Mascotas (sí/no)','Mascotas: detalle','Mascotas: dónde (dentro/fuera/apartadas)','Fumadores (no/fuera/dentro)','Idiomas en casa','Dietas que ofrecen (separadas por ;)','Alergias / intolerancias que pueden atender','Tipos de programa (Ministays; Full Year; Summer; Immersion; Monitors)','Acogen a adultos (mujeres y hombres/solo mujeres/solo hombres)','Adulto 1','Adulto 1 Garda (vigente/invitación enviada/caducado/no)','Adulto 1 caducidad (dd/mm/aaaa)','Adulto 2','Adulto 2 Garda (vigente/invitación enviada/caducado/no)','Adulto 2 caducidad (dd/mm/aaaa)','Acogen a (chicos y chicas/solo chicas/solo chicos)','Situación familiar','Profesiones','Nacionalidad','Religión','Instrumentos','Años con SEK','Experiencia acogiendo','Intereses y actividades','Periodos en los que puede acoger (separados por ;)','Observaciones'];
 const sekFrom = v => { const n = norm(v); if(!n) return ''; if(/^no\b|non|^no-sek/.test(n)) return 'No SEK'; return /sek|yes|^s[ií]\b/.test(n) ? 'SEK' : 'No SEK'; };
 function periodFrom(v){
   const s = String(v??'').trim(); if(!s) return '';
@@ -4465,7 +4531,7 @@ function openGroup(id){
     <label class="f full">${t('Notas')}<textarea id="g_notes">${esc(g.notes)}</textarea></label>
     ${id?`<div class="f full"><div class="checks"><label><input type="checkbox" id="g_apply" checked> ${t('Aplicar el colegio y el periodo a sus alumnos y monitores')}</label></div></div>`:''}
     <p class="err" id="formErr" hidden></p></div>
-  <div class="m-foot">${id?`<button class="btn danger" data-act="deleteGroup" data-id="${id}">${t('Eliminar grupo')}</button>`:'<span></span>'}
+  <div class="m-foot">${id?`<div class="row"><button class="btn danger" data-act="deleteGroup" data-id="${id}">${t('Eliminar grupo')}</button><button class="btn danger" data-act="groupDeleteOpen" data-id="${id}">${t('Eliminar grupo con sus alumnos y monitores')}</button></div>`:'<span></span>'}
     <div class="row"><button class="btn" data-act="close">${t('Cancelar')}</button><button class="btn primary" data-act="saveGroup" data-id="${id||''}">${t('Guardar grupo')}</button></div></div>`;
   showM();
 }
@@ -4585,6 +4651,7 @@ function lkReview(rows){
       ${doubtful.map(m=>`<tr><td><input type="checkbox" class="lk_ok" data-i="${r.matches.indexOf(m)}" checked></td><td>${esc(m.fromName)}</td><td>«${esc(m.q)}»</td><td><b>${esc(m.toName)}</b> <span class="muted">(${Math.round(m.s*100)}%)</span></td></tr>`).join('')}</tbody></table></div>`:''}
     ${unresolved.length?`<h3 style="font-size:16px;margin:14px 0 6px">${t('Sin reconocer')}</h3><ul style="margin:0;padding-left:18px;font-size:14px">${unresolved.map(m=>`<li>${esc(m.fromName)}: «${esc(m.q)}»</li>`).join('')}</ul>`:''}
     ${r.flags.length?`<h3 style="font-size:16px;margin:14px 0 6px">${t('Datos para revisar después')}</h3><ul style="margin:0;padding-left:18px;font-size:14px">${r.flags.map(f=>`<li><b>${esc(f.who)}</b>: ${esc(f.text)}</li>`).join('')}</ul>`:''}
+    ${lkReplaceHTML(r, periodId)}
     <div class="notice" style="margin-top:14px">${t('El documento de identidad y la información médica se guardan en la ficha, pero no salen en listados, CSV ni correos salvo que lo actives.')}</div>
     <p class="err" id="formErr" hidden></p>
   </div>
@@ -4592,6 +4659,7 @@ function lkReview(rows){
 }
 function lkImportGo(){
   const code = val('lk_code').toUpperCase(), school = val('lk_school'), p = periodById(lkCtx.periodId);
+  const lkDel = document.getElementById('lk_replace')?.checked ? [...document.querySelectorAll('.lk_del:checked')].map(c=>c.value) : [];
   if(!code) return formError(t('Indica el código del grupo.'));
   document.querySelectorAll('.lk_ok').forEach(c=>{ if(!c.checked) lkCtx.matches[Number(c.dataset.i)].ok = false; });
   state.groups = state.groups || []; state.monitors = state.monitors || [];
@@ -4622,8 +4690,9 @@ function lkImportGo(){
   lkCtx.people.filter(pp=>pp.role==='student').forEach(pp=>{ const s = stuById(idOf[pp.key]); if(s){ s.shareRaw = pp.shareRaw; s.shareWith = s.shareWith || []; } });
   lkCtx.matches.filter(m=>m.ok && idOf[m.from] && idOf[m.to]).forEach(m=>{ const a = stuById(idOf[m.from]), b = stuById(idOf[m.to]);
     if(!a.shareWith.includes(b.id)) a.shareWith.push(b.id); b.shareWith = b.shareWith||[]; if(!b.shareWith.includes(a.id)) b.shareWith.push(a.id); });
+  if(lkDel.length) deleteGuests(lkDel);
   syncStays(); modal.close(); ui.view = 'grupos'; save(); render();
-  toast(t('Grupo {c}: {n} alumnos nuevos, {u} actualizados, {m} monitores',{c:code, n:nNew, u:nUpd, m:nMon}) + (nFixed ? ' · ' + pl(nFixed, t('{n} profesor que estaba como alumno pasa a monitor'), t('{n} profesores que estaban como alumnos pasan a monitores')) : ''));
+  toast(t('Grupo {c}: {n} alumnos nuevos, {u} actualizados, {m} monitores',{c:code, n:nNew, u:nUpd, m:nMon}) + (lkDel.length ? ' · ' + pl(lkDel.length, t('{n} baja'), t('{n} bajas')) : '') + (nFixed ? ' · ' + pl(nFixed, t('{n} profesor que estaba como alumno pasa a monitor'), t('{n} profesores que estaban como alumnos pasan a monitores')) : ''));
 }
 
 /* --- Exportar CSV con o sin datos sensibles --- */
@@ -4651,7 +4720,7 @@ Object.assign(actions, {
   lkPasted: () => { const txt = document.getElementById('lkPaste').value; if(!txt.trim()) return formError(t('Pega primero las filas copiadas de Excel.')); lkReview(parseRawDelimited(txt)); },
   lkImportGo: () => lkImportGo(),
   assignGroup: fid => { const st = stuById(ui.selected), members = companions(st); members.forEach(m=>{ m.familyId = fid; delete m.notified; });
-    save(); render(); openEmail(st.id); toast(t('{n} alumnos asignados juntos a la familia {f}',{n:members.length, f:famById(fid).name})); },
+    save(); render(); toast(t('{n} alumnos asignados juntos a la familia {f}',{n:members.length, f:famById(fid).name})); },
   exportCsv: () => openCsvExport(),
   csvGo: () => { ui.csvSensitive = chk('csv_sens'); modal.close(); exportCsv(); }
 });
@@ -4687,8 +4756,9 @@ function viewAssignGroups(){
   const st = subState(sg), g = sg[0].groupId && groupById(sg[0].groupId), p = periodById(sg[0].periodId);
   const dot = x => { const k = subState(x); return `<span class="dot ${k==='ok'?'ok':''}" style="${k==='split'?'background:var(--wait)':''}"></span>`; };
   return head + `<div class="assign">
-    <div class="stu-list" role="list">${subs.map(x=>`<button class="stu-btn" role="listitem" data-act="pickSub" data-id="${x[0].id}" ${x.includes(sg)||x===sg?'aria-current="true"':''}>${dot(x)}<span><b>${x.map(s=>esc(s.name.split(' ')[0])).join(' · ')}</b>
-      <small>${x[0].groupId&&groupById(x[0].groupId)?esc(groupById(x[0].groupId).code)+' · ':''}${periodById(x[0].periodId)?esc(periodById(x[0].periodId).name):''} · ${pl(x.length, t('{n} alumno'), t('{n} alumnos'))}</small></span></button>`).join('')}</div>
+    <div><input class="search" id="asgQ2" data-input="asgQ" value="${esc(ui.asgQ||'')}" placeholder="${t('Buscar alumno, grupo o colegio…')}" style="max-width:none;width:100%;margin-bottom:8px">
+    <div class="stu-list" role="list">${subs.filter(x=>!norm(ui.asgQ||'') || x.some(s=>norm([s.name, groupById(s.groupId)?.code, s.school].join(' ')).includes(norm(ui.asgQ)))).map(x=>`<button class="stu-btn" role="listitem" data-act="pickSub" data-id="${x[0].id}" ${x.includes(sg)||x===sg?'aria-current="true"':''}>${dot(x)}<span><b>${x.map(s=>esc(s.name.split(' ')[0])).join(' · ')}</b>
+      <small>${x[0].groupId&&groupById(x[0].groupId)?esc(groupById(x[0].groupId).code)+' · ':''}${periodById(x[0].periodId)?esc(periodById(x[0].periodId).name):''} · ${pl(x.length, t('{n} alumno'), t('{n} alumnos'))}</small></span></button>`).join('')}</div></div>
     <div>
       <div class="panel stu-card"><div class="row" style="justify-content:space-between"><h2>${pl(sg.length, t('{n} alumno'), t('{n} alumnos'))} ${t('juntos')}</h2>
         <span class="tag ${st==='ok'?'green':st==='split'?'amber':'red'}">${st==='ok'?famName(famById(sg[0].familyId)):st==='split'?t('Separados'):t('Sin familia')}</span></div>
@@ -4709,7 +4779,7 @@ Object.assign(actions, {
   assignModeSub: id => { ui.assignMode = 'subgrupo'; ui.selSub = id; render(); },
   pickSub: id => { ui.selSub = id; render(); },
   assignSub: fid => { const sg = companions(stuById(ui.selSub)); sg.forEach(m=>{ m.familyId = fid; delete m.notified; }); save(); render();
-    openEmail(sg[0].id); toast(t('{n} alumnos asignados juntos a la familia {f}',{n:sg.length, f:famById(fid).name})); }
+    toast(t('{n} alumnos asignados juntos a la familia {f}',{n:sg.length, f:famById(fid).name})); }
 });
 
 /* ================= Tipo de estancia y residencia ================= */
@@ -4738,7 +4808,7 @@ const resActive = () => resTotal(residence()) > 0;
 function residenceAsFamily(){
   const r = residence() || {};
   return {id:RES_ID, isResidence:true, name:r.name||t('Residencia'), capacity:resTotal(r), ranges:[{from:'1900-01-01', to:'2999-12-31', status:'yes'}],
-    diets:DIETS.slice(), allergiesOk:['consultar'], pets:false, smokeLevel:'no', gender:'indiferente', email:'', phone:r.phone||'', address:r.address||'', stayType:'ambas'};
+    diets:DIETS.slice(), allergiesOk:['consultar'], pets:false, smokeLevel:'no', gender:'indiferente', email:'', phone:r.phone||'', address:r.address||'', types:FAM_PROGS.map(x=>x[0])};
 }
 const genderKey = g => g==='chica' || g==='chico' ? g : '';
 const resGLabel = g => g==='chica' ? t('Mujeres / chicas') : t('Hombres / chicos');
@@ -5130,13 +5200,6 @@ function gardaFrom(v){
   }
   return {gardaNotes:raw};
 }
-const gardaOk = (f, until) => f.gardaStatus==='vigente' && (!f.gardaExpiry || f.gardaExpiry >= (until||todayKey()));
-function gardaTag(f){
-  if(!f.gardaStatus) return '';
-  if(gardaOk(f)) return `<span class="tag green">Garda ${f.gardaExpiry?t('hasta {d}',{d:fmtY(f.gardaExpiry)}):''}</span>`;
-  const l = f.gardaStatus==='vigente' ? t('Caducado') : optLabel(GARDA(), f.gardaStatus);
-  return `<span class="tag ${f.gardaStatus==='pendiente'||f.gardaStatus==='parcial'?'amber':'red'}">Garda: ${esc(l)}</span>`;
-}
 
 
 
@@ -5199,10 +5262,394 @@ setInterval(()=>{ if(store==='shared' && !document.hidden){ if(Date.now()-presLa
 window.addEventListener('pagehide', ()=>{ writePresence(true); });
 document.addEventListener('visibilitychange', ()=>{ if(store!=='shared') return; if(document.hidden) writePresence(true); else { writePresence(); readPresence(); } });
 
+/* ================= Versión 29 ================= */
+
+/* ---- «Tutor» pasa a «Coordinador SEK» en toda la interfaz ---- */
+function relabelTutor(r){
+  if(typeof r!=='string' || !/tutor/i.test(r)) return r;
+  if(lang==='en') return r.replace(/Follow-up tutors/g,'SEK coordinators').replace(/follow-up tutors/g,'SEK coordinators').replace(/Follow-up tutor/g,'SEK coordinator').replace(/follow-up tutor/g,'SEK coordinator')
+    .replace(/\bTutors\b/g,'SEK coordinators').replace(/\btutors\b/g,'SEK coordinators').replace(/\bTutor\b/g,'SEK coordinator').replace(/\btutor\b/g,'SEK coordinator');
+  return r.replace(/Tutores de seguimiento/g,'Coordinadores SEK').replace(/tutores de seguimiento/g,'coordinadores SEK').replace(/Tutor de seguimiento/g,'Coordinador SEK').replace(/tutor de seguimiento/g,'coordinador SEK')
+    .replace(/\bTutores\b/g,'Coordinadores SEK').replace(/\btutores\b/g,'coordinadores SEK').replace(/\bTutor\b/g,'Coordinador SEK').replace(/\btutor\b/g,'coordinador SEK');
+}
+
+/* ---- Tipos de programa (siempre en inglés) ---- */
+const PROGS = [['ministays','Ministays'],['fullyear','Full Year'],['summer','Summer'],['immersion','Immersion']];
+const FAM_PROGS = [...PROGS, ['monitors','Monitors']];
+const progLabel = k => (FAM_PROGS.find(x=>x[0]===k)||[k,k])[1];
+const progTag = k => `<span class="tag prog prog-${k}">${progLabel(k)}</span>`;
+function typesFrom(v){
+  const out = new Set(); String(v||'').split(/[;,/|\n+]|\s+y\s+|\s+and\s+/).map(x=>norm(x)).filter(Boolean).forEach(n=>{
+    if(/ambas|both|todas|all/.test(n)){ out.add('ministays'); out.add('fullyear'); }
+    if(/mini|cort|short/.test(n)) out.add('ministays');
+    if(/full|curso|year|ano\b|anual/.test(n)) out.add('fullyear');
+    if(/summer|verano/.test(n)) out.add('summer');
+    if(/immers|inmers/.test(n)) out.add('immersion');
+    if(/monitor|leader|adult|lider/.test(n)) out.add('monitors'); });
+  return FAM_PROGS.map(x=>x[0]).filter(k=>out.has(k));
+}
+const progFrom = v => typesFrom(v).filter(k=>k!=='monitors')[0] || '';
+const periodType = p => (p && p.type) || 'ministays';
+const progOf = st => st.program || periodType(periodById(st.periodId));
+
+/* ---- Idiomas y nacionalidades: se guardan en castellano y se muestran en el idioma de la app ---- */
+const LANGS = [['es','español','Spanish'],['en','inglés','English'],['ga','irlandés','Irish'],['fr','francés','French'],['de','alemán','German'],['it','italiano','Italian'],
+  ['pt','portugués','Portuguese'],['ca','catalán','Catalan'],['eu','euskera','Basque'],['gl','gallego','Galician'],['nl','neerlandés','Dutch'],['sv','sueco','Swedish'],
+  ['da','danés','Danish'],['no','noruego','Norwegian'],['pl','polaco','Polish'],['ro','rumano','Romanian'],['ru','ruso','Russian'],['uk','ucraniano','Ukrainian'],
+  ['tr','turco','Turkish'],['ar','árabe','Arabic'],['zh','chino','Chinese'],['ja','japonés','Japanese'],['ko','coreano','Korean']];
+const NATS = [['es','Española','Spanish'],['ie','Irlandesa','Irish'],['gb','Británica','British'],['fr','Francesa','French'],['de','Alemana','German'],['it','Italiana','Italian'],
+  ['pt','Portuguesa','Portuguese'],['nl','Neerlandesa','Dutch'],['be','Belga','Belgian'],['ch','Suiza','Swiss'],['at','Austriaca','Austrian'],['se','Sueca','Swedish'],
+  ['dk','Danesa','Danish'],['no','Noruega','Norwegian'],['fi','Finlandesa','Finnish'],['pl','Polaca','Polish'],['ro','Rumana','Romanian'],['ua','Ucraniana','Ukrainian'],
+  ['ru','Rusa','Russian'],['tr','Turca','Turkish'],['us','Estadounidense','American'],['ca','Canadiense','Canadian'],['mx','Mexicana','Mexican'],['ar','Argentina','Argentinian'],
+  ['co','Colombiana','Colombian'],['br','Brasileña','Brazilian'],['cn','China','Chinese'],['jp','Japonesa','Japanese'],['kr','Coreana','Korean']];
+const EXTRA_LANG = {castellano:'es', spanish:'es', espanol:'es', english:'en', ingles:'en', irish:'ga', gaelic:'ga', gaelico:'ga', francais:'fr', deutsch:'de', aleman:'de', italiano:'it', portugues:'pt', catala:'ca', catalan:'ca', euskara:'eu', basque:'eu', galego:'gl', dutch:'nl', holandes:'nl', swedish:'sv', danish:'da', polish:'pl', chinese:'zh', mandarin:'zh', arabic:'ar'};
+const EXTRA_NAT = {spain:'es', espana:'es', espanol:'es', ireland:'ie', irlanda:'ie', irlandes:'ie', uk:'gb', english:'gb', britanico:'gb', ingles:'gb', inglesa:'gb', francia:'fr', france:'fr', frances:'fr', alemania:'de', germany:'de', aleman:'de', italia:'it', italy:'it', italiano:'it', usa:'us', american:'us', mexico:'mx', mexicano:'mx'};
+function langKey(tok){ const n = norm(tok).replace(/[^a-z ]/g,'').trim(); if(!n) return '';
+  const hit = LANGS.find(l=>l[0]===n || norm(l[1])===n || norm(l[2])===n); return hit ? hit[0] : (EXTRA_LANG[n.replace(/ /g,'')] || ''); }
+function natKey(tok){ const n = norm(tok).replace(/[^a-z ]/g,'').trim(); if(!n) return '';
+  const hit = NATS.find(l=>l[0]===n || norm(l[1])===n || norm(l[2])===n || norm(l[1]).replace(/a$/,'o')===n); return hit ? hit[0] : (EXTRA_NAT[n.replace(/ /g,'')] || ''); }
+const langLabel = k => { const l = LANGS.find(x=>x[0]===k); return l ? (lang==='en' ? l[2] : l[1]) : k; };
+const natLabel = k => { const l = NATS.find(x=>x[0]===k); return l ? (lang==='en' ? l[2] : l[1]) : k; };
+const langsOf = txt => list(txt).map(x=>({k:langKey(x), raw:x}));
+const langsText = txt => langsOf(txt).map(x=>x.k ? langLabel(x.k) : x.raw).join(', ');
+const langsEn = txt => langsOf(txt).map(x=>x.k ? LANGS.find(l=>l[0]===x.k)[2] : x.raw).join(', ');
+const natText = v => { const k = natKey(v); return k ? natLabel(k) : (v||''); };
+const natEn = v => { const k = natKey(v); return k ? NATS.find(l=>l[0]===k)[2] : (v||''); };
+function canonLangs(txt){ return langsOf(txt).map(x=>x.k ? LANGS.find(l=>l[0]===x.k)[1] : x.raw).filter(Boolean).join(', '); }
+function canonNat(v){ const k = natKey(v); return k ? NATS.find(l=>l[0]===k)[1] : (v||''); }
+function langSelect(id, value){
+  const k = langKey(value), other = value && !k;
+  return `<select id="${id}" data-other="${id}_o"><option value="">—</option>${LANGS.map(l=>`<option value="${l[1]}" ${k===l[0]?'selected':''}>${lang==='en'?l[2]:l[1]}</option>`).join('')}<option value="__otro" ${other?'selected':''}>${t('Otro')}</option></select>
+    <input id="${id}_o" value="${other?esc(value):''}" placeholder="${t('Escríbelo en inglés')}" ${other?'':'hidden'} style="margin-top:6px">`;
+}
+function natSelect(id, value){
+  const k = natKey(value), other = value && !k;
+  return `<select id="${id}" data-other="${id}_o"><option value="">—</option>${NATS.map(l=>`<option value="${l[1]}" ${k===l[0]?'selected':''}>${lang==='en'?l[2]:l[1]}</option>`).join('')}<option value="__otro" ${other?'selected':''}>${t('Otra')}</option></select>
+    <input id="${id}_o" value="${other?esc(value):''}" placeholder="${t('Escríbela en inglés')}" ${other?'':'hidden'} style="margin-top:6px">`;
+}
+const pickVal = id => { const v = val(id); return v==='__otro' ? val(id+'_o') : v; };
+function langChecks(id, txt){
+  const ks = langsOf(txt), keys = ks.map(x=>x.k).filter(Boolean), others = ks.filter(x=>!x.k).map(x=>x.raw).join(', ');
+  return `<div class="checks lang-checks">${LANGS.map(l=>`<label><input type="checkbox" class="${id}" value="${l[1]}" ${keys.includes(l[0])?'checked':''}> ${lang==='en'?l[2]:l[1]}</label>`).join('')}</div>
+    <input id="${id}_o" value="${esc(others)}" placeholder="${t('Otros idiomas (en inglés)')}" style="margin-top:6px">`;
+}
+const langChecksVal = id => [...checked(id), ...list(val(id+'_o'))].join(', ');
+document.addEventListener('change', e => { const o = e.target.dataset && e.target.dataset.other; if(!o) return; const inp = document.getElementById(o); if(inp){ inp.hidden = e.target.value!=='__otro'; if(!inp.hidden) inp.focus(); } });
+
+/* ---- Garda vetting por cada adulto ---- */
+const GARDA1 = () => [['',t('Sin indicar')],['vigente',t('Vigente')],['pendiente',t('Invitación enviada')],['caducado',t('Caducado')],['no',t('Sin acreditar')]];
+const RELS = () => [['madre',t('Madre')],['padre',t('Padre')],['pareja',t('Pareja')],['hijo',t('Hijo/a mayor de 18')],['abuelo',t('Abuelo/a')],['otro',t('Otro adulto')]];
+function gardaIssues(f, until){
+  const ad = f.adults||[], out = [], u = until || todayKey();
+  ad.forEach(a=>{ const n = a.name || t('un adulto sin nombre');
+    if(a.garda!=='vigente') out.push(a.garda ? t('Garda vetting de {n}: {s}',{n, s:optLabel(GARDA1(), a.garda)}) : t('Falta el Garda vetting de {n}',{n}));
+    else if(a.expiry && a.expiry < u) out.push(t('El Garda vetting de {n} caduca antes del final de la estancia',{n})); });
+  (f.children||[]).filter(c=>c.home!==false && c.dob && ageAt(c.dob, u)>=18).forEach(c=>{
+    const first = nameKey(c.name).split(' ')[0];
+    if(!ad.some(a=>first && nameKey(a.name).split(' ')[0]===first)) out.push(t('{n} tiene 18 años o más en la estancia: necesita Garda vetting',{n:c.name})); });
+  return out;
+}
+const gardaOk = (f, until) => (f.adults||[]).length>0 && !gardaIssues(f, until).length;
+function gardaTag(f){
+  const ad = f.adults||[]; if(!ad.length) return '';
+  const ok = ad.filter(a=>a.garda==='vigente' && (!a.expiry || a.expiry>=todayKey())).length, issues = gardaIssues(f).length;
+  return `<span class="tag ${!issues?'green':ok?'amber':'red'}" title="${esc(gardaIssues(f).join(' · '))}">Garda ${ok}/${ad.length}</span>`;
+}
+let adultsDraft = [];
+function adultsEditorHTML(){
+  const sugg = kidsDraft.filter(c=>c.dob && ageOf(c.dob)>=17 && c.home!==false && !adultsDraft.some(a=>nameKey(a.name).split(' ')[0]===nameKey(c.name).split(' ')[0]));
+  return `${adultsDraft.length ? adultsDraft.map((a,i)=>`<div class="adult-row">
+      <input placeholder="${t('Nombre y apellidos')}" value="${esc(a.name||'')}" data-adult="name" data-i="${i}" aria-label="${t('Nombre')}">
+      <select data-adult="relation" data-i="${i}" aria-label="${t('Relación')}"><option value="">${t('Relación')}</option>${RELS().map(([k,l])=>`<option value="${k}" ${a.relation===k?'selected':''}>${l}</option>`).join('')}</select>
+      <select data-adult="garda" data-i="${i}" aria-label="Garda vetting">${GARDA1().map(([k,l])=>`<option value="${k}" ${(a.garda||'')===k?'selected':''}>Garda: ${l}</option>`).join('')}</select>
+      <input type="date" value="${esc(a.expiry||'')}" data-adult="expiry" data-i="${i}" aria-label="${t('Caduca el')}" title="${t('Caduca el')}">
+      <button class="icon-btn" data-act="adultDel" data-id="${i}" aria-label="${t('Eliminar')}">✕</button></div>`).join('') : `<p class="muted" style="margin:4px 0">${t('Sin adultos registrados.')}</p>`}
+    ${sugg.map(c=>`<div class="notice warn" style="margin:6px 0">${t('{n} tiene {a} años: necesita Garda vetting al cumplir 18.',{n:esc(c.name), a:ageOf(c.dob)})} <button class="btn small" data-act="kid2adult" data-id="${kidsDraft.indexOf(c)}">${t('Añadir como adulto')}</button></div>`).join('')}
+    <button class="btn small" data-act="adultAdd" style="margin-top:6px">${t('Añadir adulto')}</button>`;
+}
+function adultsFromLegacy(f){
+  if(Array.isArray(f.adults)) return f.adults.map(a=>({...a}));
+  const out = [], rel = f.familyStatus==='madre' ? 'madre' : f.familyStatus==='padre' ? 'padre' : '';
+  const g = f.gardaStatus==='parcial' ? '' : (f.gardaStatus||'');
+  if(f.contact || f.gardaStatus) out.push({id:uid(), name:f.contact||'', relation:rel, garda:g, expiry:g==='vigente'?(f.gardaExpiry||''):'', notes:f.gardaNotes||''});
+  if(!['madre','padre'].includes(f.familyStatus) && out.length) out.push({id:uid(), name:'', relation:'', garda:f.gardaStatus==='vigente'?'vigente':'', expiry:f.gardaStatus==='vigente'?(f.gardaExpiry||''):'', notes:''});
+  return out;
+}
+document.addEventListener('change', e => {
+  const k = e.target.dataset && e.target.dataset.adult; if(!k) return;
+  const a = adultsDraft[Number(e.target.dataset.i)]; if(!a) return; a[k] = e.target.value;
+  if(k==='garda' || k==='expiry') document.getElementById('adultsBox').innerHTML = adultsEditorHTML();
+});
+document.addEventListener('change', e => { if(e.target.dataset && e.target.dataset.kid==='dob' && document.getElementById('adultsBox')) setTimeout(()=>{ document.getElementById('adultsBox').innerHTML = adultsEditorHTML(); }, 0); });
+
+/* ---- Preferencia de acogida de adultos (monitores) ---- */
+const ADULT_PREF = () => [['ambos',t('Adultos (mujeres y hombres)')],['mujeres',t('Solo mujeres adultas')],['hombres',t('Solo hombres adultos')]];
+const adultPrefFrom = v => { const n = norm(v); if(!n) return ''; if(/female|mujer|women/.test(n) && !/male &|y hombres|and men|& male/.test(n)) return 'mujeres'; if(/\bmale\b|hombre|men\b/.test(n) && !/female|mujer/.test(n)) return 'hombres'; return 'ambos'; };
+
+/* ---- Habitaciones y camas ---- */
+function roomsBedsTag(f){
+  const cap = Number(f.capacity)||1;
+  return `<span class="tag blue">${f.rooms ? pl(Number(f.rooms), t('{n} habitación'), t('{n} habitaciones'))+' · ' : ''}${pl(cap, t('{n} cama'), t('{n} camas'))}</span>${f.rooms?'':`<span class="tag amber">${t('Habitaciones sin indicar')}</span>`}`;
+}
+
+/* ================= Avisos a las familias: un correo por familia y periodo ================= */
+const noticeKey = (fid, pid) => fid + '|' + pid;
+const familyBatch = (fid, pid) => allGuests().filter(x=>x.familyId===fid && x.periodId===pid).sort((a,b)=>(a.role?1:0)-(b.role?1:0) || a.name.localeCompare(b.name));
+function snapOf(fid, pid){
+  const p = periodById(pid) || {};
+  return {guests:familyBatch(fid, pid).map(x=>({id:x.id, name:x.name, role:x.role||'student', arrival:x.arrival, departure:x.departure})),
+    af:p.arrivalFlight||'', at:p.arrivalTime||'', df:p.departureFlight||'', dt:p.departureTime||''};
+}
+const mailLogOf = key => (state.mailLog||[]).find(x=>x.id===key);
+const travel = (fl, tm) => [tm, fl ? 'flight ' + fl : ''].filter(Boolean).join(' · ');
+function noticeDiff(prev, cur){
+  const pid = new Set(prev.guests.map(g=>g.id)), cid = new Set(cur.guests.map(g=>g.id));
+  const added = cur.guests.filter(g=>!pid.has(g.id)), removed = prev.guests.filter(g=>!cid.has(g.id)), changed = [];
+  cur.guests.forEach(g=>{ const o = prev.guests.find(x=>x.id===g.id); if(o && (o.arrival!==g.arrival || o.departure!==g.departure)) changed.push(`${g.name}: ${enShort(o.arrival)} – ${enShort(o.departure)} → ${enShort(g.arrival)} – ${enShort(g.departure)}`); });
+  if(prev.af!==cur.af || prev.at!==cur.at) changed.push(`Arrival: ${travel(prev.af, prev.at)||'—'} → ${travel(cur.af, cur.at)||'—'}`);
+  if(prev.df!==cur.df || prev.dt!==cur.dt) changed.push(`Departure: ${travel(prev.df, prev.dt)||'—'} → ${travel(cur.df, cur.dt)||'—'}`);
+  return {added, removed, changed, any:!!(added.length || removed.length || changed.length)};
+}
+function pendingFamilyNotices(){
+  const d = todayKey(), keys = new Map();
+  allGuests().forEach(x=>{ if(!x.familyId || x.familyId===RES_ID || !famById(x.familyId) || !x.periodId || (x.departure||'')<d) return;
+    const p = periodById(x.periodId); if(!p || p.status==='cancelado') return; keys.set(noticeKey(x.familyId, x.periodId), {fid:x.familyId, pid:x.periodId}); });
+  (state.mailLog||[]).forEach(l=>{ const [fid, pid] = l.id.split('|'); const p = periodById(pid); if(!p || p.end<d || !famById(fid)) return; if(!keys.has(l.id)) keys.set(l.id, {fid, pid}); });
+  const out = [];
+  keys.forEach(({fid, pid}, key)=>{
+    const cur = snapOf(fid, pid), log = mailLogOf(key);
+    if(!log || !log.snap){ if(cur.guests.length) out.push({key, fid, pid, kind:'nuevo', cur}); return; }
+    const prev = log.snap;
+    if(!cur.guests.length){ if(prev.guests.length) out.push({key, fid, pid, kind:'cancelacion', cur, prev}); return; }
+    const diff = noticeDiff(prev, cur); if(diff.any) out.push({key, fid, pid, kind:prev.guests.length ? 'actualizacion' : 'nuevo', cur, prev, diff});
+  });
+  return out.sort((a,b)=>(periodById(a.pid)?.start||'').localeCompare(periodById(b.pid)?.start||'') || (famById(a.fid)?.name||'').localeCompare(famById(b.fid)?.name||''));
+}
+const NOTICE_KIND = () => ({nuevo:[t('Nuevo'),'blue'], actualizacion:[t('Actualización'),'amber'], cancelacion:[t('Cancelación'),'red']});
+const DEFAULT_GMAIL = {
+  gSubject:'Homestay confirmation: {dates} · {guests_count}',
+  gBody:`Dear {contact},
+
+{changes}We are pleased to confirm the guests that the {family} family will host during their stay at {school_name}. Thank you very much for your collaboration!
+
+DATES OF THE STAY
+Arrival: {arrival}{arrival_travel}
+Departure: {departure}{departure_travel}
+Nights: {nights}
+
+STUDENTS
+{students}
+
+GROUP LEADERS
+{leaders}
+
+SEK COORDINATOR
+{coordinators}
+The SEK coordinators are copied on this email and will be your point of contact throughout the stay.
+
+If you have any questions, simply reply to this email.
+
+Kind regards,
+{signature}
+{school_name}`
+};
+const GMAIL_VARS = ['contact','family','dates','guests_count','changes','arrival','arrival_travel','arrival_flight','arrival_time','departure','departure_travel','departure_flight','departure_time','nights','students','leaders','coordinators','period','family_intro','family_address','zone','bus_stop','signature','school_name'];
+const needsEn = (x, c) => [x.petAllergy?'Allergic to animals':'', x.foodAllergies?'Food allergy: '+x.foodAllergies:'', x.diet&&x.diet!=='ninguna'?'Diet: '+(DIET_EN[x.diet]||x.diet):'',
+  x.smokeFree?'Needs a smoke-free home':'', x.envAllergies?'Other allergies: '+x.envAllergies:'', (c.includeMedical && x.medical)?'Medical information: '+x.medical:''].filter(Boolean);
+function noticeMail(n){
+  const f = famById(n.fid) || {}, p = periodById(n.pid) || {}, c = {...mailCfg(), ...DEFAULT_GMAIL, ...Object.fromEntries(Object.entries(state.mail||{}).filter(([k])=>k==='gSubject'||k==='gBody'))};
+  const g = familyBatch(n.fid, n.pid), studs = g.filter(x=>!x.role), mons = g.filter(x=>x.role==='monitor');
+  const coords = [...new Map(studs.map(s=>tutorById(s.tutorId)).filter(Boolean).map(x=>[x.id, x])).values()];
+  const arr = g.length ? g.map(x=>x.arrival).sort()[0] : p.start, dep = g.length ? g.map(x=>x.departure).sort().slice(-1)[0] : p.end;
+  const sBlock = s => { const mates = companions(s).filter(x=>x.id!==s.id && x.familyId===s.familyId).map(x=>x.name), nd = needsEn(s, c);
+    return `• ${s.name} (${s.age?s.age+', ':''}${s.gender==='chica'?'girl':s.gender==='chico'?'boy':''})${s.country?' – '+s.country:''}${s.language?' · '+langsEn(s.language):''}
+  Home school: ${s.school||'—'}${s.sek?` (${s.sek==='No SEK'?'non-SEK':s.sek})`:''}${s.groupId&&groupById(s.groupId)?' · Group: '+groupById(s.groupId).code:''}${s.course?' · Year: '+s.course:''}
+  Programme: ${progLabel(progOf(s))}${mates.length?'\n  Sharing the home with: '+mates.join(', '):''}
+  Needs: ${nd.length?nd.join('; '):'None'}${s.notes?'\n  Notes: '+s.notes:''}`; };
+  const mBlock = m => { const nd = needsEn(m, c); return `• ${m.name} (group leader${m.school?', '+m.school:''})${m.phone?' · '+m.phone:''}${m.email?' · '+m.email:''}
+  Needs: ${nd.length?nd.join('; '):'None'}`; };
+  let changes = '';
+  if(n.kind==='actualizacion' && n.diff){ const L = [];
+    if(n.diff.added.length) L.push('Added: ' + n.diff.added.map(x=>x.name).join(', '));
+    if(n.diff.removed.length) L.push('Removed: ' + n.diff.removed.map(x=>x.name).join(', '));
+    n.diff.changed.forEach(x=>L.push(x));
+    changes = `CHANGES SINCE OUR LAST EMAIL\n${L.map(x=>'• '+x).join('\n')}\n\n`; }
+  const v = {contact:f.contact||f.name||'', family:f.name||'', dates:`${enShort(arr)} – ${enShort(dep)}`, guests_count:pl(g.length, '{n} guest', '{n} guests'), changes,
+    arrival:enLong(arr), departure:enLong(dep), arrival_travel:(p.arrivalTime||p.arrivalFlight)?' · '+travel(p.arrivalFlight, p.arrivalTime):'', departure_travel:(p.departureTime||p.departureFlight)?' · '+travel(p.departureFlight, p.departureTime):'',
+    arrival_flight:p.arrivalFlight||'—', arrival_time:p.arrivalTime||'—', departure_flight:p.departureFlight||'—', departure_time:p.departureTime||'—',
+    nights:Math.max(0, Math.round((parse(dep)-parse(arr))/864e5)), students:studs.length?studs.map(sBlock).join('\n\n'):'None.', leaders:mons.length?mons.map(mBlock).join('\n\n'):'None.',
+    coordinators:coords.length?coords.map(x=>`${x.name}${x.email?' · '+x.email:''}${x.phone?' · '+x.phone:''}`).join('\n'):'—', period:p.name||'', family_intro:f.intro||'',
+    family_address:f.address||'—', zone:f.zone||'—', bus_stop:f.busStop||'—', signature:c.signature, school_name:c.schoolName};
+  let subject, body;
+  if(n.kind==='cancelacion'){
+    const names = (n.prev?.guests||[]).map(x=>x.name).join(', ');
+    subject = `Homestay cancellation: ${enShort(p.start)} – ${enShort(p.end)}`;
+    body = `Dear ${v.contact},\n\nWe are writing to let you know that the stay of ${names||'our guests'} from ${enLong(p.start)} to ${enLong(p.end)} has been cancelled, so the ${v.family} family will not be hosting any of our guests on those dates.\n\nWe are sorry for any inconvenience and thank you very much for your availability. We will be in touch about future stays.\n\nKind regards,\n${c.signature}\n${c.schoolName}`;
+  } else {
+    subject = (n.kind==='actualizacion' ? 'UPDATED – ' : '') + fillTpl(c.gSubject, v);
+    body = fillTpl(c.gBody, v);
+  }
+  const cc = [...new Set([...coords.map(x=>x.email), ...(n.prev?.guests||[]).map(x=>tutorById(stuById(x.id)?.tutorId)?.email)].filter(Boolean))];
+  return {f, p, subject, body, cc, coords, studs, mons, noCoord:studs.filter(s=>!tutorById(s.tutorId)?.email)};
+}
+function openNotice(key){
+  const n = pendingFamilyNotices().find(x=>x.key===key) || (()=>{ const [fid, pid] = key.split('|'); const cur = snapOf(fid, pid), log = mailLogOf(key);
+    return {key, fid, pid, kind:cur.guests.length ? (log && log.snap && log.snap.guests.length ? 'actualizacion' : 'nuevo') : 'cancelacion', cur, prev:log?.snap, diff:log?.snap ? noticeDiff(log.snap, cur) : null}; })();
+  const m = noticeMail(n), f = m.f, log = mailLogOf(key), [kl, kc] = NOTICE_KIND()[n.kind];
+  if(!f || !f.email){ modal.innerHTML = `${mHead(t('Avisar a la familia {n}',{n:esc(f?.name||'')}))}<div class="m-body" style="display:block"><div class="notice warn">${t('La familia {n} no tiene correo electrónico en su ficha. Añádelo para poder enviarle el aviso.',{n:esc(f?.name||'')})}</div></div>
+    <div class="m-foot"><span></span><div class="row"><button class="btn" data-act="close">${t('Cancelar')}</button>${f?`<button class="btn primary" data-act="editFamily" data-id="${f.id}">${t('Añadir correo de la familia')}</button>`:''}</div></div>`; return showM(); }
+  ui.noticeKey = key;
+  modal.innerHTML = `${mHead(t('Avisar a la familia {n}',{n:esc(f.name)}))}
+  <div class="m-body" style="display:block">
+    <p style="margin:0 0 10px"><span class="tag ${kc}">${kl}</span> <b>${esc(m.p.name||'')}</b> · ${m.studs.length+m.mons.length ? pl(m.studs.length, t('{n} alumno'), t('{n} alumnos'))+(m.mons.length?' · '+pl(m.mons.length, t('{n} monitor'), t('{n} monitores')):'') : t('sin huéspedes')}</p>
+    ${log?`<div class="notice">${t('Último correo enviado el {d}{b}.',{d:fmtY(log.date), b:log.by?' · '+esc(log.by):''})}</div>`:''}
+    ${m.noCoord.length?`<div class="notice warn">${t('Sin Coordinador SEK con correo: {l}. No irá nadie en copia por ellos.',{l:m.noCoord.map(s=>esc(s.name)).join(', ')})}</div>`:''}
+    <div class="notice">${t('El correo a las familias se envía siempre en inglés, con copia a los Coordinadores SEK de sus alumnos.')}</div>
+    <div class="mail-meta"><span>${t('Para')}</span><div>${esc(f.contact||f.name)} &lt;${esc(f.email)}&gt;</div><span>${t('Copia')}</span><div>${m.cc.length?m.cc.map(esc).join(', '):'—'}</div></div>
+    <label class="f full">${t('Asunto')}<input id="m_subject" value="${esc(m.subject)}" lang="en"></label>
+    <label class="f full" style="margin-top:12px">${t('Mensaje')}<textarea id="m_body" class="mail-body" lang="en">${esc(m.body)}</textarea></label>
+  </div>
+  <div class="m-foot"><button class="btn" data-act="copyEmail">${t('Copiar texto')}</button><div class="row"><button class="btn" data-act="noticeMark">${t('Marcar como enviado')}</button><button class="btn" data-act="close">${t('Cancelar')}</button><button class="btn primary" data-act="noticeSend">${t('Abrir en mi correo')}</button></div></div>`;
+  showM();
+}
+function recordNotice(key, to, cc){
+  const [fid, pid] = key.split('|'), snap = snapOf(fid, pid); state.mailLog = state.mailLog || [];
+  let l = mailLogOf(key); if(!l){ l = {id:key}; state.mailLog.push(l); }
+  Object.assign(l, {snap, date:todayKey(), by:userName||'', to, cc});
+  familyBatch(fid, pid).forEach(x=>{ x.notified = {date:todayKey(), to}; });
+}
+const openNoticeFor = x => x && x.familyId && x.familyId!==RES_ID ? openNotice(noticeKey(x.familyId, x.periodId)) : toast(t('Asigna una familia antes de avisarla'));
+function noticesPanelHTML(){
+  const ns = pendingFamilyNotices(); if(!ns.length) return '';
+  const K = NOTICE_KIND();
+  return `<h2 class="section-title">${t('Familias por avisar')}</h2><div class="alerts">${ns.slice(0,8).map(n=>{ const f = famById(n.fid), p = periodById(n.pid), g = n.cur.guests;
+    const who = n.kind==='cancelacion' ? (n.prev?.guests||[]).map(x=>x.name).join(', ') : g.map(x=>x.name).join(', ');
+    return `<div class="alert-item ${n.kind==='cancelacion'?'':'warn'}"><p><span class="tag ${K[n.kind][1]}">${K[n.kind][0]}</span> ${famName(f)} · ${esc(p?.name||'')}<small>${esc(who)}${!f.email?' · '+t('sin correo registrado'):''}</small></p>
+      <button class="btn small primary" data-act="noticeOpen" data-id="${n.key}">${t('Enviar correo')}</button></div>`; }).join('')}
+    ${ns.length>8?`<p class="muted" style="margin:4px 0 0">${t('Y {n} más.',{n:ns.length-8})}</p>`:''}</div>`;
+}
+function openGroupMailSettings(){
+  const c = {...mailCfg(), ...DEFAULT_GMAIL, ...Object.fromEntries(Object.entries(state.mail||{}).filter(([k])=>k==='gSubject'||k==='gBody'))};
+  modal.innerHTML = `${mHead(t('Plantilla del correo a las familias'))}
+  <div class="m-body">
+    <div class="notice full" style="grid-column:1/-1;margin:0">${t('Un solo correo por familia y periodo, en inglés, con todos sus alumnos y monitores. Los bloques de cada alumno y monitor se generan solos ({students} y {leaders}); si cambia algo tras enviarlo, {changes} añade al principio los cambios.')}</div>
+    <label class="f">${t('Nombre del centro')}<input id="c_school" value="${esc(c.schoolName)}"></label>
+    <label class="f">${t('Firma')}<input id="c_sign" value="${esc(c.signature)}"></label>
+    <div class="f full"><div class="checks"><label><input type="checkbox" id="c_med" ${c.includeMedical?'checked':''}> ${t('Incluir la información médica en los correos a las familias')}</label></div><span class="hint">${t('Solo si el colegio tiene el consentimiento de las familias de los alumnos.')}</span></div>
+    <label class="f full">${t('Asunto')}<input id="c_subject" value="${esc(c.gSubject)}" lang="en"></label>
+    <label class="f full">${t('Mensaje')}<textarea id="c_body" class="mail-body" lang="en">${esc(c.gBody)}</textarea>
+      <span class="hint">${t('Pulsa un dato para insertarlo donde está el cursor.')}</span>
+      <span class="vars">${GMAIL_VARS.map(k=>`<button data-act="insVar" data-id="${k}" style="border:0;padding:0;background:none;cursor:pointer"><code>{${k}}</code></button>`).join('')}</span></label>
+  </div>
+  <div class="m-foot"><button class="btn" data-act="resetGMail">${t('Restaurar plantilla original')}</button>
+    <div class="row"><button class="btn" data-act="close">${t('Cancelar')}</button><button class="btn primary" data-act="saveGMail">${t('Guardar plantilla')}</button></div></div>`;
+  showM();
+}
+
+/* ================= Grupos: eliminar con sus miembros ================= */
+function deleteGuests(ids){
+  const set = new Set(ids);
+  state.students = state.students.filter(x=>!set.has(x.id)); state.monitors = (state.monitors||[]).filter(x=>!set.has(x.id));
+  state.students.forEach(x=>{ if(x.shareWith) x.shareWith = x.shareWith.filter(i=>!set.has(i)); if(x.personId && set.has(x.personId)) delete x.personId; });
+  if(set.has(ui.selected)) ui.selected = null;
+}
+function openGroupDelete(id){
+  const g = groupById(id), mem = allGuests().filter(x=>x.groupId===id), placed = mem.filter(x=>x.familyId), notified = mem.filter(x=>x.notified && x.familyId && x.familyId!==RES_ID);
+  const fams = [...new Set(notified.map(x=>x.familyId))].map(famById).filter(Boolean);
+  modal.innerHTML = `${mHead(t('Eliminar el grupo {c}',{c:esc(g.code)}))}
+  <div class="m-body" style="display:block">
+    <div class="notice warn"><b>${t('Se eliminarán el grupo y {n} personas: {a} alumnos y {m} monitores.',{n:mem.length, a:mem.filter(x=>!x.role).length, m:mem.filter(x=>x.role).length})}</b></div>
+    <ul style="margin:10px 0 0;padding-left:18px">
+      <li>${pl(placed.length, t('{n} tiene familia o residencia asignada: su plaza quedará libre.'), t('{n} tienen familia o residencia asignada: sus plazas quedarán libres.'))}</li>
+      <li>${fams.length ? t('{n} familias ya avisadas aparecerán en «Familias por avisar» para comunicarles la baja: {l}.',{n:fams.length, l:fams.map(f=>esc(f.name)).join(', ')}) : t('Ninguna familia había sido avisada todavía.')}</li>
+    </ul>
+    <p class="muted" style="margin-top:10px">${t('Si solo quieres quitar el grupo y conservar a sus alumnos y monitores, usa «Eliminar grupo» en su ficha.')}</p>
+  </div>
+  <div class="m-foot"><button class="btn" data-act="close">${t('Cancelar')}</button><button class="btn danger" data-act="groupDeleteAll" data-id="${id}">${t('Eliminar grupo, alumnos y monitores')}</button></div>`;
+  showM();
+}
+
+/* ================= Acciones ================= */
+Object.assign(actions, {
+  adultAdd: () => { adultsDraft.push({id:uid(), name:'', relation:'', garda:'', expiry:''}); document.getElementById('adultsBox').innerHTML = adultsEditorHTML(); },
+  adultDel: i => { adultsDraft.splice(Number(i),1); document.getElementById('adultsBox').innerHTML = adultsEditorHTML(); },
+  kid2adult: i => { const c = kidsDraft[Number(i)]; if(!c) return; adultsDraft.push({id:uid(), name:c.name, relation:'hijo', garda:'', expiry:''}); document.getElementById('adultsBox').innerHTML = adultsEditorHTML(); },
+  noticeOpen: key => openNotice(key),
+  noticeSend: () => { const key = ui.noticeKey, n = pendingFamilyNotices().find(x=>x.key===key), [fid] = key.split('|'), f = famById(fid);
+    const m = noticeMail(n || {key, fid, pid:key.split('|')[1], kind:'nuevo', cur:snapOf(fid, key.split('|')[1])});
+    const a = document.createElement('a');
+    a.href = `mailto:${encodeURI(f.email.trim())}?${m.cc.length?`cc=${m.cc.map(x=>encodeURI(x.trim())).join(',')}&`:''}subject=${encodeURIComponent(val('m_subject'))}&body=${encodeURIComponent(document.getElementById('m_body').value)}`;
+    a.target = '_blank'; a.rel = 'noopener'; document.body.appendChild(a); a.click(); a.remove();
+    recordNotice(key, f.email, m.cc); modal.close(); save(); render(); toast(t('Correo preparado para la familia {n}',{n:f.name})); },
+  noticeMark: () => { const key = ui.noticeKey, f = famById(key.split('|')[0]); recordNotice(key, f?.email||'', []); modal.close(); save(); render(); toast(t('Aviso marcado como enviado')); },
+  mailSettings: () => openGroupMailSettings(),
+  saveGMail: () => { state.mail = {...(state.mail||{}), includeMedical:chk('c_med'), schoolName:val('c_school'), signature:val('c_sign'), gSubject:val('c_subject'), gBody:document.getElementById('c_body').value};
+    modal.close(); save(); toast(t('Plantilla guardada')); },
+  resetGMail: () => { if(state.mail){ delete state.mail.gSubject; delete state.mail.gBody; } save(); openGroupMailSettings(); toast(t('Plantilla original restaurada')); },
+  email: id => openNoticeFor(stuById(id)),
+  mEmail: id => openNoticeFor(monById(id)),
+  groupDeleteOpen: id => openGroupDelete(id),
+  groupDeleteAll: id => { const mem = allGuests().filter(x=>x.groupId===id).map(x=>x.id), g = groupById(id);
+    deleteGuests(mem); state.groups = state.groups.filter(x=>x.id!==id); modal.close(); save(); render();
+    toast(t('Grupo {c} eliminado con {n} personas',{c:g?.code||'', n:mem.length})); }
+});
+
+/* ---- Buscadores: conservar el foco al escribir ---- */
+document.addEventListener('input', e => {
+  const k = e.target.dataset && e.target.dataset.input; if(!k) return;
+  ui[k] = e.target.value; const id = e.target.id, pos = e.target.selectionStart;
+  clearTimeout(window._qT); window._qT = setTimeout(()=>{ render(); const el = document.getElementById(id); if(el){ el.focus(); try{ el.setSelectionRange(pos, pos); }catch(_){} } }, 180);
+});
+
+/* ---- Conversión de datos a la versión 29 ---- */
+function migrate29(){
+  let ch = false;
+  (state.periods||[]).forEach(p=>{ if(!p.type){ p.type = 'ministays'; ch = true; } if(!p.status){ p.status = 'confirmado'; ch = true; } });
+  state.families.forEach(f=>{
+    if(!Array.isArray(f.types)){ f.types = f.stayType==='full' ? ['fullyear'] : f.stayType==='mini' ? ['ministays'] : ['ministays','fullyear']; ch = true; }
+    if(!Array.isArray(f.adults)){ f.adults = adultsFromLegacy(f); ch = true; }
+    if(f.rooms===undefined){ f.rooms = f.roomType==='individual' ? (Number(f.capacity)||'') : ''; ch = true; }
+    const cl = canonLangs(f.languages||''); if(cl!==(f.languages||'')){ f.languages = cl; ch = true; }
+    const cn = canonNat(f.nationality||''); if(cn!==(f.nationality||'')){ f.nationality = cn; ch = true; }
+  });
+  [...state.students, ...(state.monitors||[])].forEach(x=>{
+    if(x.stayType && !x.program && x.stayType==='full'){ x.program = 'fullyear'; ch = true; }
+    if(x.stayType){ delete x.stayType; ch = true; }
+    const cl = canonLangs(x.language||''); if(cl!==(x.language||'')){ x.language = cl; ch = true; }
+    const cn = canonNat(x.nationality||''); if(cn!==(x.nationality||'')){ x.nationality = cn; ch = true; }
+  });
+  // avisos ya enviados antes de esta versión: se registran para no repetirlos
+  if(!state.mailLog){ state.mailLog = []; ch = true;
+    const seen = new Set();
+    allGuests().forEach(x=>{ if(!x.familyId || x.familyId===RES_ID || !x.periodId) return; const key = noticeKey(x.familyId, x.periodId); if(seen.has(key)) return; seen.add(key);
+      const sent = familyBatch(x.familyId, x.periodId).filter(g=>g.notified);
+      if(sent.length){ const s = snapOf(x.familyId, x.periodId); s.guests = s.guests.filter(g=>sent.some(z=>z.id===g.id)); state.mailLog.push({id:key, snap:s, date:sent[0].notified.date||todayKey(), by:'', to:sent[0].notified.to||''}); } });
+  }
+  return ch;
+}
+
+/* ---- Ayudantes de la versión 29 ---- */
+const famTypesOf = f => Array.isArray(f.types) ? f.types : (f.stayType==='full' ? ['fullyear'] : f.stayType==='mini' ? ['ministays'] : f.id ? ['ministays','fullyear'] : []);
+function gardaKeyFrom(v){ const n = norm(v); if(!n) return ''; if(/caduc|expir/.test(n)) return 'caducado'; if(/inv|sent|envi|pend/.test(n)) return 'pendiente'; if(/^no\b|sin acred|not vetted|none/.test(n)) return 'no'; if(/vigen|yes|si\b|valid|ok/.test(n)) return 'vigente'; return ''; }
+function lkReplaceHTML(r, periodId){
+  const code = norm(r.codes[0]||''); const g = code && (state.groups||[]).find(x=>norm(x.code)===code); if(!g) return '';
+  const mem = allGuests().filter(x=>x.groupId===g.id && x.periodId===periodId);
+  const inList = x => r.people.some(pp=>(pp.tbc && x.tbc) || (pp.docId && idKey(pp.docId)===idKey(x.docId)) || nameKey(pp.name)===nameKey(x.name) || simil(pp.name, x.name)>=.92);
+  const gone = mem.filter(x=>!inList(x));
+  return `<h3 style="font-size:16px;margin:16px 0 6px">${t('El grupo {c} ya existe',{c:esc(g.code)})}</h3>
+    <label class="row" style="font-size:14px"><input type="checkbox" id="lk_replace" checked> ${t('Sustituir la lista anterior: actualizar a quien sigue, añadir a los nuevos y dar de baja a quien ya no viene')}</label>
+    ${gone.length ? `<p class="muted" style="margin:8px 0 6px;font-size:13.5px">${pl(gone.length, t('{n} persona del grupo ya no aparece en esta lista. Desmarca si no debe darse de baja:'), t('{n} personas del grupo ya no aparecen en esta lista. Desmarca las que no deban darse de baja:'))}</p>
+      <div class="tbl-wrap" style="max-height:26vh;overflow:auto"><table class="tbl"><tbody>${gone.map(x=>`<tr><td><input type="checkbox" class="lk_del" value="${x.id}" checked></td><td>${esc(x.name)}${x.role?` <span class="tag blue">${t('Monitor')}</span>`:''}</td>
+        <td>${x.familyId?`<span class="tag">${famName(famById(x.familyId))}</span>`:''}${x.notified?` <span class="tag amber">${t('Familia ya avisada')}</span>`:''}</td></tr>`).join('')}</tbody></table></div>
+      <p class="muted" style="font-size:13px;margin:6px 0 0">${t('Las familias ya avisadas aparecerán en «Familias por avisar» para comunicarles la baja.')}</p>`
+      : `<p class="muted" style="margin:6px 0 0;font-size:13.5px">${t('Todas las personas del grupo siguen en la lista: no hay bajas.')}</p>`}`;
+}
+
 (async () => { await load();
   if(store==='shared-go'){ await initShared(); if(ui.askSeed) openSeedAsk(); return; }
   if(migrate()){ syncStays(); save(); } else syncStays(); render();
   setSaved(store==='none' ? t('Sin almacenamiento: los datos se perderán al cerrar') : state.families.length ? t('Datos cargados de este dispositivo') : ''); })();
+
 
 
 
