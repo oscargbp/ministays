@@ -604,6 +604,9 @@ dialog{background:var(--panel);border:1px solid var(--line-2);box-shadow:0 30px 
 <div class="toast" id="toast" role="status"></div>
 <script>
 const EN = {
+'Listado PDF':'PDF list','Listado del grupo':'Group list','Sin asignar':'Unassigned','Vuelo {f}':'Flight {f}','Vuelo sin indicar':'Flight not specified',
+'Alumnos y familias':'Students and families','El grupo no tiene alumnos.':'The group has no students.','Generado el {d}':'Generated on {d}','{n} sin asignar':'{n} unassigned',
+'No se ha podido abrir la impresión.':'Could not open printing.','En la ventana de impresión elige «Guardar como PDF».':'In the print window choose “Save as PDF”.','{n} familia':'{n} family','{n} familias':'{n} families',
 'Abuelo/a':'Grandparent','Acepta monitores (Monitors)':'Accepts group leaders (Monitors)','Acogen a adultos (monitores)':'Adults they can host (group leaders)','Actualización':'Update',
 'Adultos (mujeres y hombres)':'Adults (female & male)','Adultos de la casa y Garda vetting':'Adults in the home and Garda vetting','Antes se anotó: «{t}».':'Previously noted: “{t}”.',
 'Añadir adulto':'Add adult','Añadir como adulto':'Add as adult','Buscar alumno, grupo o colegio…':'Search student, group or school…','Buscar familia por nombre…':'Search family by name…',
@@ -3830,7 +3833,7 @@ if('serviceWorker' in navigator && /^https?:$/.test(location.protocol) && !windo
     window.addEventListener('focus', check);
   }).catch(()=>{});
 }
-const APP_VERSION = 29;
+const APP_VERSION = 30;
 function showUpdateBar(){
   if(document.getElementById('updBar')) return;
   const d = document.createElement('div'); d.id = 'updBar'; d.className = 'update-bar'; d.setAttribute('role','status');
@@ -4509,7 +4512,7 @@ function viewGroups(){
       if(fams.every(x=>!x)) return `<span class="tag red">${t('Sin familia')}</span>`; return `<span class="tag amber">${t('Separados')}</span>`; };
     return `<div class="panel" style="margin-bottom:14px"><div class="row" style="justify-content:space-between"><div><h3 style="font-size:18px">${esc(g.code)} <span class="muted" style="font-weight:400;font-size:15px">· ${esc(g.school||'')}</span></h3>
         <span class="muted" style="font-size:13.5px">${p?esc(periodLabel(p)):t('Sin periodo')}</span></div>
-      <div class="row"><button class="btn small" data-act="groupLink" data-id="${g.id}">${t('Unir alumnos al grupo')}</button><button class="btn small" data-act="groupStudents" data-id="${g.id}">${t('Ver alumnos')}</button><button class="btn small" data-act="editGroup" data-id="${g.id}">${t('Editar')}</button></div></div>
+      <div class="row"><button class="btn small primary" data-act="groupPdf" data-id="${g.id}">${t('Listado PDF')}</button><button class="btn small" data-act="groupLink" data-id="${g.id}">${t('Unir alumnos al grupo')}</button><button class="btn small" data-act="groupStudents" data-id="${g.id}">${t('Ver alumnos')}</button><button class="btn small" data-act="editGroup" data-id="${g.id}">${t('Editar')}</button></div></div>
       <div class="summary" style="margin-top:12px"><div><b>${studs.length}</b><span>${t('alumnos')}</span></div><div class="${studs.some(s=>!s.familyId)?'alert':''}"><b>${studs.filter(s=>!s.familyId).length}</b><span>${t('sin familia')}</span></div>
         <div><b>${mons.length}</b><span>${t('monitores')}${mons.some(m=>m.tbc)?' · '+t('{n} por confirmar',{n:mons.filter(m=>m.tbc).length}):''}</span></div><div class="${mons.some(m=>!m.familyId)?'alert':''}"><b>${mons.filter(m=>!m.familyId).length}</b><span>${t('monitores sin familia')}</span></div>
         <div class="${split?'alert':''}"><b>${subs.filter(x=>x.length>1).length}</b><span>${t('subgrupos de convivencia')}${split?' · '+t('{n} separados',{n:split}):''}</span></div></div>
@@ -5645,10 +5648,72 @@ function lkReplaceHTML(r, periodId){
       : `<p class="muted" style="margin:6px 0 0;font-size:13.5px">${t('Todas las personas del grupo siguen en la lista: no hay bajas.')}</p>`}`;
 }
 
+/* ================= Listado del grupo en PDF ================= */
+function groupListHTML(gid){
+  const g = groupById(gid); if(!g) return '';
+  const studs = state.students.filter(s=>s.groupId===gid), mons = (state.monitors||[]).filter(m=>m.groupId===gid);
+  const p = periodById(g.periodId) || periodById((studs[0]||mons[0]||{}).periodId) || {};
+  const placeName = x => !x.familyId ? '' : x.familyId===RES_ID ? (residence()?.name || t('Residencia')) : (famById(x.familyId)?.name || '');
+  const eircode = x => x.familyId && x.familyId!==RES_ID ? (famById(x.familyId)?.eircode || '—') : x.familyId===RES_ID ? (residence()?.address ? '' : '') : '';
+  // alumnos de la misma familia, seguidos; familias por orden alfabético; residencia y sin asignar al final
+  const order = x => !x.familyId ? 'zz' : x.familyId===RES_ID ? 'zy' : 'a' + norm(placeName(x));
+  const sorted = [...studs].sort((a,b)=>order(a).localeCompare(order(b)) || (a.familyId||'').localeCompare(b.familyId||'') || a.name.localeCompare(b.name));
+  const blocks = []; sorted.forEach(s=>{ const k = s.familyId || '__none'; const last = blocks[blocks.length-1]; if(last && last.k===k) last.items.push(s); else blocks.push({k, items:[s]}); });
+  let n = 0;
+  const rows = blocks.map((b, bi)=>b.items.map((s, i)=>`<tr class="${bi%2?'alt':''}${i===0?' first':''}"><td class="num">${++n}</td><td><b>${esc(s.name)}</b></td>
+    ${i===0 ? `<td rowspan="${b.items.length}" class="fam">${s.familyId ? esc(placeName(s)) : `<span class="none">${t('Sin asignar')}</span>`}${s.familyId && s.familyId!==RES_ID && famById(s.familyId)?.address ? `<small>${esc(famById(s.familyId).address)}</small>` : ''}</td>
+      <td rowspan="${b.items.length}" class="eir">${esc(eircode(s))}</td>` : ''}</tr>`).join('')).join('');
+  const leaders = mons.length ? `<h2>${t('Monitores')}</h2><table><thead><tr><th>${t('Nombre')}</th><th>${t('Teléfono')}</th><th>${t('Familia')}</th><th>Eircode</th></tr></thead><tbody>
+    ${mons.sort((a,b)=>a.name.localeCompare(b.name)).map(m=>`<tr><td><b>${esc(m.name)}</b>${m.tbc?` <span class="none">(${t('por confirmar')})</span>`:''}</td><td>${esc(m.phone||'—')}</td><td>${m.familyId?esc(placeName(m)):`<span class="none">${t('Sin asignar')}</span>`}</td><td class="eir">${esc(eircode(m))}</td></tr>`).join('')}</tbody></table>` : '';
+  const fl = (lbl, date, time, flight) => `<div class="fl"><span>${lbl}</span><b>${date ? fmtY(date) : '—'}${time ? ' · ' + esc(time) : ''}</b><em>${flight ? t('Vuelo {f}',{f:esc(flight)}) : t('Vuelo sin indicar')}</em></div>`;
+  const nFam = new Set(studs.filter(s=>s.familyId && s.familyId!==RES_ID).map(s=>s.familyId)).size;
+  return `<!doctype html><html lang="${lang}"><head><meta charset="utf-8"><title>${esc(g.code)} · ${t('Listado del grupo')}</title><style>
+    @page{size:A4;margin:14mm 12mm}
+    *{box-sizing:border-box} body{font-family:Arial,Helvetica,sans-serif;color:#111827;font-size:11pt;margin:0}
+    header{display:flex;justify-content:space-between;align-items:flex-end;border-bottom:3px solid #1F3A68;padding-bottom:8px;margin-bottom:12px}
+    h1{font-size:20pt;margin:0;color:#1F3A68} .sub{color:#4b5563;margin-top:3px} .brand{text-align:right;color:#4b5563;font-size:9pt}
+    .flights{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 0 14px}
+    .fl{border:1px solid #cfd6e4;border-left:5px solid #3A6BD8;border-radius:6px;padding:8px 10px;display:flex;flex-direction:column;gap:2px}
+    .fl span{font-size:8.5pt;text-transform:uppercase;letter-spacing:.08em;color:#4b5563} .fl b{font-size:12pt} .fl em{font-style:normal;color:#1F3A68}
+    .stats{color:#4b5563;font-size:9.5pt;margin:0 0 8px}
+    h2{font-size:13pt;color:#1F3A68;margin:16px 0 6px}
+    table{width:100%;border-collapse:collapse;font-size:10pt}
+    th{background:#1F3A68;color:#fff;text-align:left;padding:6px 8px;font-size:9pt}
+    td{padding:5px 8px;border-bottom:1px solid #e2e6ee;vertical-align:top}
+    tr.first td{border-top:1.5px solid #9aa6bd} tr.alt td{background:#f4f6fa}
+    td.num{width:28px;color:#6b7280;text-align:right} td.fam{font-weight:700} td.fam small{display:block;font-weight:400;color:#6b7280;font-size:8.5pt}
+    td.eir{font-family:Consolas,monospace;font-weight:700;white-space:nowrap} .none{color:#b91c1c;font-weight:400;font-style:italic}
+    thead{display:table-header-group} tr{page-break-inside:avoid}
+    footer{margin-top:14px;color:#6b7280;font-size:8.5pt;display:flex;justify-content:space-between}
+  </style></head><body>
+  <header><div><h1>${esc(g.code)}${g.school?' · '+esc(g.school):''}</h1><div class="sub">${esc(p.name||'')}${p.start?` · ${fmt(p.start)} – ${fmtY(p.end)}`:''}${p.type?` · ${progLabel(periodType(p))}`:''}</div></div>
+    <div class="brand">DUB Ministays<br>SEK Dublin</div></header>
+  <div class="flights">${fl(t('Llegada'), p.start, p.arrivalTime, p.arrivalFlight)}${fl(t('Salida'), p.end, p.departureTime, p.departureFlight)}</div>
+  <p class="stats">${pl(studs.length, t('{n} alumno'), t('{n} alumnos'))} · ${pl(nFam, t('{n} familia'), t('{n} familias'))} · ${pl(mons.length, t('{n} monitor'), t('{n} monitores'))}${studs.some(s=>!s.familyId)?` · <b style="color:#b91c1c">${pl(studs.filter(s=>!s.familyId).length, t('{n} sin asignar'), t('{n} sin asignar'))}</b>`:''}</p>
+  <h2>${t('Alumnos y familias')}</h2>
+  <table><thead><tr><th></th><th>${t('Alumno')}</th><th>${t('Familia')}</th><th>Eircode</th></tr></thead><tbody>${rows || `<tr><td colspan="4">${t('El grupo no tiene alumnos.')}</td></tr>`}</tbody></table>
+  ${leaders}
+  <footer><span>${t('Generado el {d}',{d:fmtY(todayKey())})}</span><span>DUB Ministays</span></footer>
+  </body></html>`;
+}
+function printGroupList(gid){
+  const html = groupListHTML(gid); if(!html) return;
+  let fr = document.getElementById('printFrame'); if(fr) fr.remove();
+  fr = document.createElement('iframe'); fr.id = 'printFrame'; fr.setAttribute('aria-hidden','true');
+  fr.style.cssText = 'position:fixed;right:0;bottom:0;width:0;height:0;border:0;visibility:hidden';
+  document.body.appendChild(fr);
+  const doc = fr.contentWindow.document; doc.open(); doc.write(html); doc.close();
+  const go = () => { try{ fr.contentWindow.focus(); fr.contentWindow.print(); }catch(e){ toast(t('No se ha podido abrir la impresión.')); } };
+  setTimeout(go, 250);
+  toast(t('En la ventana de impresión elige «Guardar como PDF».'));
+}
+Object.assign(actions, { groupPdf: id => printGroupList(id) });
+
 (async () => { await load();
   if(store==='shared-go'){ await initShared(); if(ui.askSeed) openSeedAsk(); return; }
   if(migrate()){ syncStays(); save(); } else syncStays(); render();
   setSaved(store==='none' ? t('Sin almacenamiento: los datos se perderán al cerrar') : state.families.length ? t('Datos cargados de este dispositivo') : ''); })();
+
 
 
 
