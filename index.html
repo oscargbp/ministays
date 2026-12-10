@@ -604,6 +604,7 @@ dialog{background:var(--panel);border:1px solid var(--line-2);box-shadow:0 30px 
 <div class="toast" id="toast" role="status"></div>
 <script>
 const EN = {
+'Sin familia asignada':'No family assigned','Todavía no hay alumnos con familia asignada.':'No students have a family assigned yet.',
 'Listado PDF':'PDF list','Listado del grupo':'Group list','Sin asignar':'Unassigned','Vuelo {f}':'Flight {f}','Vuelo sin indicar':'Flight not specified',
 'Alumnos y familias':'Students and families','El grupo no tiene alumnos.':'The group has no students.','Generado el {d}':'Generated on {d}','{n} sin asignar':'{n} unassigned',
 'No se ha podido abrir la impresión.':'Could not open printing.','En la ventana de impresión elige «Guardar como PDF».':'In the print window choose “Save as PDF”.','{n} familia':'{n} family','{n} familias':'{n} families',
@@ -3833,7 +3834,7 @@ if('serviceWorker' in navigator && /^https?:$/.test(location.protocol) && !windo
     window.addEventListener('focus', check);
   }).catch(()=>{});
 }
-const APP_VERSION = 30;
+const APP_VERSION = 31;
 function showUpdateBar(){
   if(document.getElementById('updBar')) return;
   const d = document.createElement('div'); d.id = 'updBar'; d.className = 'update-bar'; d.setAttribute('role','status');
@@ -5660,18 +5661,22 @@ function groupListHTML(gid){
   const sorted = [...studs].sort((a,b)=>order(a).localeCompare(order(b)) || (a.familyId||'').localeCompare(b.familyId||'') || a.name.localeCompare(b.name));
   const blocks = []; sorted.forEach(s=>{ const k = s.familyId || '__none'; const last = blocks[blocks.length-1]; if(last && last.k===k) last.items.push(s); else blocks.push({k, items:[s]}); });
   let n = 0;
-  const rows = blocks.map((b, bi)=>b.items.map((s, i)=>`<tr class="${bi%2?'alt':''}${i===0?' first':''}"><td class="num">${++n}</td><td><b>${esc(s.name)}</b></td>
-    ${i===0 ? `<td rowspan="${b.items.length}" class="fam">${s.familyId ? esc(placeName(s)) : `<span class="none">${t('Sin asignar')}</span>`}${s.familyId && s.familyId!==RES_ID && famById(s.familyId)?.address ? `<small>${esc(famById(s.familyId).address)}</small>` : ''}</td>
-      <td rowspan="${b.items.length}" class="eir">${esc(eircode(s))}</td>` : ''}</tr>`).join('')).join('');
+  const assigned = blocks.filter(b=>b.k!=='__none'), unassigned = sorted.filter(s=>!s.familyId);
+  // sin rowspan: la familia se escribe en la primera fila de su bloque y el bloque puede partirse entre páginas
+  const rows = assigned.map((b, bi)=>b.items.map((s, i)=>{ const f = s.familyId!==RES_ID ? famById(s.familyId) : null;
+    return `<tr class="${bi%2?'alt':''}${i===0?' first':''}"><td class="num">${++n}</td><td><b>${esc(s.name)}</b></td>
+      <td class="fam">${i===0 ? `${esc(placeName(s))}${f?.address ? `<small>${esc(f.address)}</small>` : ''}` : ''}</td><td class="eir">${i===0 ? esc(eircode(s)) : ''}</td></tr>`; }).join('')).join('');
+  const pending = unassigned.length ? `<h2 class="warn">${t('Sin familia asignada')} (${unassigned.length})</h2><ol class="pending" start="${n+1}">${unassigned.map(s=>`<li>${esc(s.name)}</li>`).join('')}</ol>` : '';
   const leaders = mons.length ? `<h2>${t('Monitores')}</h2><table><thead><tr><th>${t('Nombre')}</th><th>${t('Teléfono')}</th><th>${t('Familia')}</th><th>Eircode</th></tr></thead><tbody>
     ${mons.sort((a,b)=>a.name.localeCompare(b.name)).map(m=>`<tr><td><b>${esc(m.name)}</b>${m.tbc?` <span class="none">(${t('por confirmar')})</span>`:''}</td><td>${esc(m.phone||'—')}</td><td>${m.familyId?esc(placeName(m)):`<span class="none">${t('Sin asignar')}</span>`}</td><td class="eir">${esc(eircode(m))}</td></tr>`).join('')}</tbody></table>` : '';
   const fl = (lbl, date, time, flight) => `<div class="fl"><span>${lbl}</span><b>${date ? fmtY(date) : '—'}${time ? ' · ' + esc(time) : ''}</b><em>${flight ? t('Vuelo {f}',{f:esc(flight)}) : t('Vuelo sin indicar')}</em></div>`;
   const nFam = new Set(studs.filter(s=>s.familyId && s.familyId!==RES_ID).map(s=>s.familyId)).size;
   return `<!doctype html><html lang="${lang}"><head><meta charset="utf-8"><title>${esc(g.code)} · ${t('Listado del grupo')}</title><style>
     @page{size:A4;margin:14mm 12mm}
-    *{box-sizing:border-box} body{font-family:Arial,Helvetica,sans-serif;color:#111827;font-size:11pt;margin:0}
+    *{box-sizing:border-box;-webkit-print-color-adjust:exact;print-color-adjust:exact} body{font-family:Arial,Helvetica,sans-serif;color:#111827;font-size:11pt;margin:0}
     header{display:flex;justify-content:space-between;align-items:flex-end;border-bottom:3px solid #1F3A68;padding-bottom:8px;margin-bottom:12px}
-    h1{font-size:20pt;margin:0;color:#1F3A68} .sub{color:#4b5563;margin-top:3px} .brand{text-align:right;color:#4b5563;font-size:9pt}
+    h1{font-size:20pt;margin:0;color:#1F3A68} .sub{color:#4b5563;margin-top:3px} .brand{text-align:right;color:#4b5563;font-size:9pt;white-space:nowrap;flex:none;margin-left:16px}
+    h2.warn{color:#b91c1c} ol.pending{columns:2;column-gap:28px;margin:4px 0 0;padding-left:28px;font-size:10pt} ol.pending li{padding:3px 0;border-bottom:1px solid #e2e6ee;break-inside:avoid}
     .flights{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 0 14px}
     .fl{border:1px solid #cfd6e4;border-left:5px solid #3A6BD8;border-radius:6px;padding:8px 10px;display:flex;flex-direction:column;gap:2px}
     .fl span{font-size:8.5pt;text-transform:uppercase;letter-spacing:.08em;color:#4b5563} .fl b{font-size:12pt} .fl em{font-style:normal;color:#1F3A68}
@@ -5683,7 +5688,7 @@ function groupListHTML(gid){
     tr.first td{border-top:1.5px solid #9aa6bd} tr.alt td{background:#f4f6fa}
     td.num{width:28px;color:#6b7280;text-align:right} td.fam{font-weight:700} td.fam small{display:block;font-weight:400;color:#6b7280;font-size:8.5pt}
     td.eir{font-family:Consolas,monospace;font-weight:700;white-space:nowrap} .none{color:#b91c1c;font-weight:400;font-style:italic}
-    thead{display:table-header-group} tr{page-break-inside:avoid}
+    thead{display:table-header-group} tr{break-inside:avoid;page-break-inside:avoid} h2{break-after:avoid;page-break-after:avoid}
     footer{margin-top:14px;color:#6b7280;font-size:8.5pt;display:flex;justify-content:space-between}
   </style></head><body>
   <header><div><h1>${esc(g.code)}${g.school?' · '+esc(g.school):''}</h1><div class="sub">${esc(p.name||'')}${p.start?` · ${fmt(p.start)} – ${fmtY(p.end)}`:''}${p.type?` · ${progLabel(periodType(p))}`:''}</div></div>
@@ -5691,7 +5696,8 @@ function groupListHTML(gid){
   <div class="flights">${fl(t('Llegada'), p.start, p.arrivalTime, p.arrivalFlight)}${fl(t('Salida'), p.end, p.departureTime, p.departureFlight)}</div>
   <p class="stats">${pl(studs.length, t('{n} alumno'), t('{n} alumnos'))} · ${pl(nFam, t('{n} familia'), t('{n} familias'))} · ${pl(mons.length, t('{n} monitor'), t('{n} monitores'))}${studs.some(s=>!s.familyId)?` · <b style="color:#b91c1c">${pl(studs.filter(s=>!s.familyId).length, t('{n} sin asignar'), t('{n} sin asignar'))}</b>`:''}</p>
   <h2>${t('Alumnos y familias')}</h2>
-  <table><thead><tr><th></th><th>${t('Alumno')}</th><th>${t('Familia')}</th><th>Eircode</th></tr></thead><tbody>${rows || `<tr><td colspan="4">${t('El grupo no tiene alumnos.')}</td></tr>`}</tbody></table>
+  ${rows ? `<table><thead><tr><th></th><th>${t('Alumno')}</th><th>${t('Familia')}</th><th>Eircode</th></tr></thead><tbody>${rows}</tbody></table>` : `<p class="stats">${studs.length ? t('Todavía no hay alumnos con familia asignada.') : t('El grupo no tiene alumnos.')}</p>`}
+  ${pending}
   ${leaders}
   <footer><span>${t('Generado el {d}',{d:fmtY(todayKey())})}</span><span>DUB Ministays</span></footer>
   </body></html>`;
@@ -5713,6 +5719,7 @@ Object.assign(actions, { groupPdf: id => printGroupList(id) });
   if(store==='shared-go'){ await initShared(); if(ui.askSeed) openSeedAsk(); return; }
   if(migrate()){ syncStays(); save(); } else syncStays(); render();
   setSaved(store==='none' ? t('Sin almacenamiento: los datos se perderán al cerrar') : state.families.length ? t('Datos cargados de este dispositivo') : ''); })();
+
 
 
 
